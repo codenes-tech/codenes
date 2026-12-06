@@ -6,6 +6,23 @@ Marcos do produto Codenes.
 
 ### Adicionado
 
+- Aba "Clientes" (antes da seção Preços) com In-House Bank e InseminaAI, cada um com descrição e status.
+- Modelos de demonstração em `/modelos/landing`, `/cardapio`, `/catalogo`, `/institucional` e `/oficina`, com dados fictícios, aviso, botão de WhatsApp e `noindex`.
+- Botão de WhatsApp flutuante com pulso suave (desativado com `prefers-reduced-motion`).
+- Seta "Voltar ao topo" ao rolar a página.
+- Imagens `sites-institucionais.jpg` e `landing-pages.jpg` (nova versão) nos cards de serviço.
+
+### Corrigido
+
+- Botão de tema claro/escuro que não respondia, por módulo antigo no servidor de dev. Agora alterna e persiste.
+- Clique na logo, que agora rola ao topo em vez de descer.
+- Grid de Serviços em 2×2, sem buraco, com cards de mesma altura. Oficina fica em linha própria.
+
+### Alterado (rodada atual)
+
+- Texto da seção Sobre abre com "A Codenes é de Limoeiro do Norte, no Ceará" e a ideia de inovar pequenos e médios negócios.
+- Preços: o catálogo segue em "a partir de R$ 1.500"; R$ 300 é a implantação do cardápio.
+
 - Landing única em `/` com 8 seções e serviços em cards, preços propostos (a confirmar pelo dono) e formulário curto (SPEC-04).
 - Aceite LGPD no servidor, com data e versão gravadas em `leads` (migration `0001_consent_lgpd`).
 - Anti-spam no formulário: campo-isca oculto, limite de 5 envios por IP a cada 10 minutos (em memória) e corpo limitado a 4 KB.

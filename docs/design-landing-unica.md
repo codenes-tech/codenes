@@ -128,6 +128,46 @@ Prompts-base para gerar (em inglês, para o gerador): "Realistic photo, warm nat
 - `/` é a única página. Redirecionar 301: `/servicos`, `/servicos/*` → `/#servicos`; `/sobre` → `/#sobre`; `/faq` → `/#faq`; `/contato` → `/#contato`.
 - Atualizar `sitemap.xml`, title/description da home, `og:image` (usar a imagem do hero), JSON-LD de `LocalBusiness` + `FAQPage`.
 
+## v3.1: hero com slider grande + "todo o Brasil"
+- **Slider de tela cheia** no hero, no lugar do mockup pequeno de notebook/celular. 3 slides (fotos novas em `src/assets/hero/`, 1536×864, JPG ~150 KB): `hero-cardapio.jpg` (cardápio digital), `hero-oficina.jpg` (site para oficina), `hero-catalogo.jpg` (catálogo/loja). As fotos antigas de serviços não entram no hero.
+- Layout: imagem ocupa a largura toda (`min-h-[calc(100svh-4rem)]`, `object-cover`), com degradê escuro da esquerda para a direita (`from-ink/85 via-ink/50 to-transparent`) para o texto claro ficar legível. O texto fica no terço esquerdo (já há espaço livre nas 3 fotos). No mobile: imagem de fundo com degradê de baixo para cima e texto embaixo.
+- Slide muda a cada 6 s, com setas, bolinhas e pausa ao passar o mouse/foco. Respeitar `prefers-reduced-motion` (sem autoplay). Só o 1º slide com `fetchpriority="high"`; os outros `loading="lazy"`. O H1 e os CTAs são fixos (não mudam por slide); só a imagem troca. Legenda pequena opcional no canto: "Cardápio digital", "Site para oficina", "Catálogo de produtos".
+- `alt` em português por slide (ex.: "Cardápio digital aberto no celular em uma mesa de restaurante").
+- **Todo o Brasil:** eyebrow passa a "Sites para pequenos negócios · Atendemos todo o Brasil". Limoeiro do Norte (CE) fica só em Sobre ("Somos de Limoeiro do Norte, no Ceará, e atendemos clientes de todo o Brasil, 100% online."). Ajustar também meta description, JSON-LD (`areaServed: "BR"`) e FAQ.
+- `og:image`: usar `hero-cardapio.jpg` redimensionada para 1200×630.
+- A foto da lojista com plantas (gerada antes) foi descartada pelo dono; não usar.
+
+## v3.2: seção "Clientes e projetos" + 3 modelos de demonstração
+Pedido do dono: mostrar In-House Bank e InseminaAI na aba de clientes/provas e criar modelos mockados de landing page, cardápio digital e catálogo.
+
+**Seção `provas` (renomear o título para "Clientes e projetos"; menu: "Projetos")**
+- Passa a `published: true`. Sem depoimentos inventados: só projetos reais, com link ao vivo.
+- Grid de cards 16:10 (3 colunas desktop, 1 mobile), mesmo estilo dos cards de serviço, fundo `secondary`.
+- Ordem: 1) InHouseBank, 2) InseminaAI, 3 a 5) os três modelos (landing, cardápio, catálogo). Recorta34 e demais projetos do portfolio entram depois, se o dono quiser.
+- Card: print em moldura de navegador/celular, selo de status ("No ar", "Em desenvolvimento", "Modelo de exemplo"), nome, segmento, 1 linha do que resolve, link "Ver ao vivo" (abre em nova aba, `rel="noopener noreferrer"`).
+- Textos curtos (dados do portfolio, sem inventar métricas):
+  - **InHouseBank** · Finanças pessoais · "Salário dividido em caixinhas, com empréstimos entre elas." · https://inhousebank.codenes.com.br · No ar.
+  - **InseminaAI** · Agro · "Registro e controle de inseminações bovinas para inseminadores autônomos." · https://inseminaai.codenes.com.br · Em desenvolvimento.
+- Honestidade: são projetos próprios da Codenes. Usar o título "Clientes e projetos" só se o dono confirmar que são trabalhos feitos para terceiros; caso contrário, "Projetos no ar". Sem logos nem nomes de cliente que não forem dele.
+- Prints: capturar do site ao vivo, 1600×1000, WebP ≤ 120 KB, `alt` em português. Se o site estiver fora do ar na captura, usar o mockup do modelo.
+
+**Modelos de demonstração (mockados)**
+Rotas públicas `/modelos/landing`, `/modelos/cardapio`, `/modelos/catalogo`, páginas estáticas com dados fictícios, no mesmo código do site (sem banco).
+- Faixa fixa no topo de cada modelo: "Modelo de exemplo, dados fictícios" + botão "Quero um assim" (WhatsApp com o modelo na mensagem) + link "Voltar ao site". `noindex`.
+- **Landing (negócio local fictício, ex.: "Studio Aurora")**: hero, 3 benefícios, 3 depoimentos marcados como exemplo, CTA de WhatsApp, rodapé.
+- **Cardápio ("Sabor da Casa")**: categorias em abas (Pratos, Bebidas, Sobremesas), cards com foto, nome, descrição curta, preço fictício, botão "Adicionar"; carrinho flutuante com total e botão "Enviar pedido no WhatsApp" que monta a mensagem. Sem pagamento.
+- **Catálogo ("Casa & Cor")**: grade de produtos com filtro por categoria, página/modal de produto, botão "Pedir no WhatsApp" com o produto. Sem carrinho de pagamento.
+- Fotos: reaproveitar `hero-*.jpg` e as fotos de serviço; produtos/pratos por foto genérica gerada (sem marca). Paleta laranja/creme do site. Estados: carregando (skeleton), vazio por filtro ("Nada nesta categoria"), carrinho vazio.
+- Acessibilidade: abas com `role="tablist"`, botões ≥ 44px, foco visível, `alt` em todas as fotos, preços com `aria-label`.
+- Os modelos alimentam os cards da seção Clientes e projetos (com selo "Modelo de exemplo") e o `og:image` das próprias rotas.
+
+**Zeca (v3.2)**
+1. `pt.ts`: `proof.published = true` e 5 itens (`ProofItem`: nome, segmento, resultado, url, image + `status`).
+2. Ajustar `proof.tsx` (título, selo de status, links externos seguros).
+3. Criar as rotas `/modelos/landing|cardapio|catalogo` com dados fixos em `src/content/modelos.ts`, faixa "Modelo de exemplo", `noindex` e fora do sitemap.
+4. Capturar os prints de InHouseBank e InseminaAI (ou pedir ao dono) e gerar fotos de pratos/produtos.
+5. Mensagem de WhatsApp pré-preenchida por modelo/pedido; testes de componente para carrinho e filtro.
+
 ## Lista curta para o Zeca (v3, vale sobre as linhas antigas de preço)
 1. Remover valores dos cards de serviço (e `priceFrom` do componente do card); deixar só nome, tagline, 3 bullets e botão "Pedir orçamento".
 2. FAQ "Quanto custa?": resposta sem número, com link para `#precos`. Tirar valores do hero, meta description e JSON-LD.

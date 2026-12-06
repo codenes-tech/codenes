@@ -1,4 +1,5 @@
-import { Check, ImageOff } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Check, ImageOff } from "lucide-react";
 import { pt } from "@/content/pt";
 import type { Service } from "@/content/types";
 import { buildServiceUrl } from "@/domain/whatsapp";
@@ -26,6 +27,29 @@ function ServiceImage({ s }: { s: Service }) {
   );
 }
 
+function Actions({ s, className }: { s: Service; className?: string }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${className ?? ""}`}>
+      <WhatsappLink
+        href={buildServiceUrl(s.name)}
+        location={`servico-${s.id}`}
+        className="btn-primary !px-5 !py-3 text-sm"
+      >
+        Pedir orçamento
+      </WhatsappLink>
+      {s.model && (
+        <Link
+          to="/modelos/$id"
+          params={{ id: s.model }}
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Ver modelo <ArrowUpRight size={16} />
+        </Link>
+      )}
+    </div>
+  );
+}
+
 function ServiceCard({ s }: { s: Service }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-ink-foreground/15 transition hover:-translate-y-0.5 hover:shadow-xl">
@@ -40,15 +64,7 @@ function ServiceCard({ s }: { s: Service }) {
             </li>
           ))}
         </ul>
-        <div className="mt-auto pt-2">
-          <WhatsappLink
-            href={buildServiceUrl(s.name)}
-            location={`servico-${s.id}`}
-            className="btn-primary w-full !px-5 !py-3 text-sm md:w-auto"
-          >
-            Pedir orçamento
-          </WhatsappLink>
-        </div>
+        <Actions s={s} className="mt-auto pt-2" />
       </div>
     </article>
   );
@@ -66,15 +82,7 @@ function SecondaryCard({ s }: { s: Service }) {
           <h3 className="mt-3 text-xl font-bold">{s.name}</h3>
           <p className="mt-1 text-sm text-ink-muted">{s.tagline}</p>
         </div>
-        <div className="shrink-0">
-          <WhatsappLink
-            href={buildServiceUrl(s.name)}
-            location={`servico-${s.id}`}
-            className="btn-primary w-full !px-5 !py-3 text-sm md:w-auto"
-          >
-            Pedir orçamento
-          </WhatsappLink>
-        </div>
+        <Actions s={s} className="shrink-0" />
       </div>
     </article>
   );
@@ -94,7 +102,7 @@ export function Services() {
         <h2 id="servicos-title" className="mt-4 max-w-3xl text-3xl font-extrabold md:text-5xl">
           O que a Codenes faz pelo seu negócio
         </h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid items-stretch gap-6 md:grid-cols-2">
           {main.map((s) => (
             <ServiceCard key={s.id} s={s} />
           ))}

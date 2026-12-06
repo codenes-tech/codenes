@@ -6,6 +6,8 @@ export interface Service {
   includes: string[];
   /** Destaque: "main" vira card no grid; "secondary" ganha linha própria com selo. */
   tier: "main" | "secondary";
+  /** Id do modelo de demonstração em /modelos/$id. */
+  model?: string;
   /** Preço em reais. Sem valor, o site mostra "Consulte". */
   priceFrom?: number;
   /** Rótulo acima do valor. Padrão: "a partir de". */
@@ -20,8 +22,11 @@ export interface ProofItem {
   name: string;
   segment: string;
   result: string;
-  url: string;
-  /** Print 16:10 do modelo no ar. */
+  /** "projeto" = trabalho real; "modelo" = demonstração fictícia em /modelos/$id. */
+  kind: "projeto" | "modelo";
+  /** Link externo (só se o projeto estiver no ar) ou rota interna do modelo. */
+  url?: string;
+  /** Print 16:10. */
   image?: string;
 }
 

@@ -1,8 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { Menu, MessageCircle, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowUp, Menu, MessageCircle, X } from "lucide-react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { WHATSAPP_QUICK_URL } from "@/domain/whatsapp";
-import { hasProof } from "./sections/proof";
+import { hasProof } from "@/content/proof";
 import { ThemeToggle } from "./theme";
 import { useActiveSection } from "./use-active-section";
 import { WhatsappLink } from "./whatsapp-link";
@@ -10,11 +9,19 @@ import { WhatsappLink } from "./whatsapp-link";
 const NAV = [
   { id: "servicos", label: "Serviços" },
   { id: "como-funciona", label: "Como funciona" },
-  { id: "provas", label: "Provas" },
+  { id: "provas", label: "Clientes" },
   { id: "precos", label: "Preços" },
   { id: "sobre", label: "Sobre" },
   { id: "faq", label: "FAQ" },
 ];
+
+/** Na home, rola suave ao topo em vez de navegar; fora dela o href leva a /#inicio. */
+function goTop(e: MouseEvent<HTMLAnchorElement>) {
+  if (window.location.pathname !== "/") return;
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  history.replaceState(null, "", "/");
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -23,12 +30,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
       <div className="container-site flex h-16 items-center justify-between gap-4">
-        <Link
-          to="/"
+        <a
+          href="/#inicio"
+          onClick={goTop}
+          aria-label="Codenes, voltar ao início"
           className="font-display text-2xl font-extrabold tracking-tight text-foreground"
         >
           Codenes<span className="text-primary">.</span>
-        </Link>
+        </a>
         <nav aria-label="Principal" className="hidden items-center gap-6 lg:flex">
           {items.map((n) => (
             <a
@@ -112,24 +121,45 @@ export function Footer() {
   );
 }
 
-/** Botão flutuante só no mobile, depois do hero para não cobrir o CTA principal. */
-export function WhatsappFloat() {
-  const [visible, setVisible] = useState(false);
+function useScrolledPast(fraction: number): boolean {
+  const [past, setPast] = useState(false);
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6);
+    const onScroll = () => setPast(window.scrollY > window.innerHeight * fraction);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  return past;
+}
+
+/** Botão flutuante de WhatsApp (todas as telas), com pulso suave; aparece depois do hero. */
+export function WhatsappFloat() {
+  const visible = useScrolledPast(0.6);
   if (!visible) return null;
   return (
     <WhatsappLink
       href={WHATSAPP_QUICK_URL}
       location="flutuante"
       aria-label="Falar no WhatsApp"
-      className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#128C7E] text-white shadow-lg transition-transform hover:scale-105 md:hidden"
+      className="wa-pulse fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#128C7E] text-white shadow-lg transition-transform hover:scale-105"
     >
       <MessageCircle size={26} />
     </WhatsappLink>
+  );
+}
+
+/** Seta para voltar ao topo, acima do botão do WhatsApp. */
+export function BackToTop() {
+  const visible = useScrolledPast(1.2);
+  if (!visible) return null;
+  return (
+    <button
+      type="button"
+      aria-label="Voltar ao topo"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      className="fixed bottom-24 right-5 z-50 grid h-12 w-12 place-items-center rounded-full border border-border bg-background text-foreground shadow-lg transition-transform hover:-translate-y-0.5"
+    >
+      <ArrowUp size={22} />
+    </button>
   );
 }

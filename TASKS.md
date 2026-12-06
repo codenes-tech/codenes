@@ -4,6 +4,7 @@ Responsáveis: Zeca (implementa), Tuco (valida), Pipa (design), Nico (preços), 
 
 ## Na fila
 
+- [ ] **Slider do hero** (spec v3.1, `docs/design-landing-unica.md`) com as 3 fotos já em `src/assets/hero/`. Responsável: Zeca. Pronto: slider com setas, bolinhas e avanço de 6 s, sem autoplay com `prefers-reduced-motion`.
 - [ ] **Gerar 4 imagens** (landing-pages, oficina, sites-institucionais, hero/og:image). Responsável: Pipa ou Dono. Pronto: arquivos em `public/` e og:image apontando para o hero.
 - [ ] **Prints reais para provas** da seção de provas. Responsável: Dono. Pronto: itens com `published: true` em `src/content/pt.ts`.
 - [ ] **Dados da política de privacidade**: CNPJ/MEI, e-mail, prazos. Responsável: Dono. Pronto: placeholders removidos de `docs/legal/politica-de-privacidade.md`.
@@ -28,6 +29,7 @@ Responsáveis: Zeca (implementa), Tuco (valida), Pipa (design), Nico (preços), 
 
 ## Concluídas
 
+- [x] Rodada de correções: tema, logo, voltar ao topo, WhatsApp com pulso, grid de Serviços, modelos `/modelos/*`, aba Clientes e texto do Sobre. Tuco aprovou, 2026-12-06.
 - [x] Spec v3 (preços uma vez, foto do Sobre, "sem fidelidade", migrate no deploy). Aprovada pelo Tuco, 2026-12-06.
 - [x] Commit e push para `master` autorizados pelo dono, 2026-12-06 (dispara o deploy).
 - [x] Landing única em `/` com 8 seções (SPEC-04). Aprovada pelo Tuco com ressalvas, 2026-12-06.

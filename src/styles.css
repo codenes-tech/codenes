@@ -189,3 +189,23 @@
     border-radius: 4px;
   }
 }
+
+/* Pulso suave no botão flutuante do WhatsApp (só sem preferência por menos movimento). */
+@media (prefers-reduced-motion: no-preference) {
+  .wa-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #128c7e;
+    opacity: 0.55;
+    z-index: -1;
+    animation: wa-pulse 2.2s ease-out infinite;
+  }
+  @keyframes wa-pulse {
+    to {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+}

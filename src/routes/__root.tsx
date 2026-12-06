@@ -11,7 +11,7 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { Footer, Header, WhatsappFloat } from "@/components/site/layout";
+import { BackToTop, Footer, Header, WhatsappFloat } from "@/components/site/layout";
 import { THEME_SCRIPT } from "@/components/site/theme";
 import { LINKEDIN_URL, SITE_URL } from "@/domain/brand";
 
@@ -156,6 +156,7 @@ function RootComponent() {
         </main>
         <Footer />
         <WhatsappFloat />
+        <BackToTop />
       </div>
     </QueryClientProvider>
   );
