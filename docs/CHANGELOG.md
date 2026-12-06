@@ -7,7 +7,10 @@ Marcos do produto Codenes.
 ### Adicionado
 
 - Aba "Clientes" (antes da seção Preços) com In-House Bank e InseminaAI, cada um com descrição e status.
-- Modelos de demonstração em `/modelos/landing`, `/cardapio`, `/catalogo`, `/institucional` e `/oficina`, com dados fictícios, aviso, botão de WhatsApp e `noindex`.
+- Slider de tela cheia no hero com as 3 fotos (setas, bolinhas, 6 s; sem autoplay com `prefers-reduced-motion`) e "Atendemos todo o Brasil".
+- Logos de In-House Bank e InseminaAI na seção "Projetos no ar", com "Ver ao vivo" (respondem 200).
+- Campo `modelUrl` opcional por serviço: "Ver modelo" só aparece onde houver URL. Hoje só Landing pages (In-House Bank).
+- `og:image` e `twitter:image` em `public/og-image.jpg` (1200×630).
 - Botão de WhatsApp flutuante com pulso suave (desativado com `prefers-reduced-motion`).
 - Seta "Voltar ao topo" ao rolar a página.
 - Imagens `sites-institucionais.jpg` e `landing-pages.jpg` (nova versão) nos cards de serviço.
@@ -19,6 +22,11 @@ Marcos do produto Codenes.
 - Grid de Serviços em 2×2, sem buraco, com cards de mesma altura. Oficina fica em linha própria.
 
 ### Alterado (rodada atual)
+
+- Serviços sem imagem: cards só com texto, em grid 2×2 sem buraco; oficina em linha própria.
+- WhatsApp em laranja em todos os CTAs; sem verde. Botão flutuante com pulso suave.
+- Rotas `/modelos/*` e o conteúdo mockado removidos (agora 404).
+- Seção de clientes renomeada para "Projetos no ar", porque os dois projetos são do próprio dono.
 
 - Texto da seção Sobre abre com "A Codenes é de Limoeiro do Norte, no Ceará" e a ideia de inovar pequenos e médios negócios.
 - Preços: o catálogo segue em "a partir de R$ 1.500"; R$ 300 é a implantação do cardápio.

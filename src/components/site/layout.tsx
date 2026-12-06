@@ -9,7 +9,7 @@ import { WhatsappLink } from "./whatsapp-link";
 const NAV = [
   { id: "servicos", label: "Serviços" },
   { id: "como-funciona", label: "Como funciona" },
-  { id: "provas", label: "Clientes" },
+  { id: "provas", label: "Projetos" },
   { id: "precos", label: "Preços" },
   { id: "sobre", label: "Sobre" },
   { id: "faq", label: "FAQ" },
@@ -141,7 +141,7 @@ export function WhatsappFloat() {
       href={WHATSAPP_QUICK_URL}
       location="flutuante"
       aria-label="Falar no WhatsApp"
-      className="wa-pulse fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#128C7E] text-white shadow-lg transition-transform hover:scale-105"
+      className="wa-pulse fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
     >
       <MessageCircle size={26} />
     </WhatsappLink>

@@ -1,4 +1,34 @@
-# Design: landing page única (Pipa → Zeca) — v3
+# Design: landing page única (Pipa → Zeca) — v4
+
+## v4 (feedback do dono, 06/12): PREVALECE sobre tudo abaixo
+Princípio: **fotos só no hero**; o resto do site é limpo, tipográfico e com poucos botões.
+
+1. **Hero = slider de tela cheia** (spec v3.1), no lugar da colagem notebook+celular. 3 slides: `src/assets/hero/hero-cardapio.jpg`, `hero-oficina.jpg`, `hero-catalogo.jpg`. Degradê escuro à esquerda, H1 e CTAs fixos, setas e bolinhas, troca a cada 6 s, pausa no hover/foco, sem autoplay em `prefers-reduced-motion`. Remover a colagem atual.
+2. **Serviços sem imagem.** Remover as fotos dos cards (`service-images.ts` e `src/assets/services/*` deixam de ser usados no site). Card só tipográfico: número "01", ícone lucide (`LayoutTemplate`, `Building2`, `UtensilsCrossed`, `ShoppingBag`), nome, tagline, 3 bullets, link "Ver modelo →". Grid 2×2, mesma altura, fundo `ink`, borda `ink-foreground/15`. Sem botão "Pedir orçamento" em cada card (ver item 6).
+3. **Oficina sai** da seção Serviços (a linha "Sites para oficinas" e o selo "Modelo pronto"). Interpretei "essa parte que tem a empresa, pode remover" como essa linha; se era outra coisa, o dono avisa. O `hero-oficina.jpg` pode ficar como 3º slide, já que mostra um segmento atendido.
+4. **Clientes/projetos com logo.**
+   - Título: "Projetos no ar" (não "Clientes", enquanto forem projetos próprios) e subtítulo sem "Quem já confia".
+   - Card com logo 48×48 à esquerda do nome: `src/assets/projects/inhousebank.svg` (IH, azul) e `src/assets/projects/inseminaai.svg` (boi, verde). Já copiei os dois dos repositórios.
+   - Mantém o texto atual, segmento, selo de status e, quando o dono passar, o link "Ver ao vivo". InHouseBank: https://inhousebank.codenes.com.br; InseminaAI: https://inseminaai.codenes.com.br (as URLs vêm do portfolio).
+5. **Modelos internos saem.** Remover `/modelos/*`, `modelos.ts`, os cards "Modelos de demonstração" e todos os "Ver modelo" que apontavam para elas (o dono achou feio e a fonte do site oficial não combina). O dono vai criar os modelos por fora, em projetos separados. Enquanto isso, "Ver modelo" nos serviços funciona assim:
+   - **Landing pages** → abre o InHouseBank ao vivo (nova aba, `rel="noopener noreferrer"`).
+   - **Cardápio digital** e **Catálogo de produtos** → sem link por enquanto; mostrar o selo "Modelo em breve" (sem botão). Quando o dono tiver a URL, é só preencher `modelUrl` em `pt.ts`.
+   - **Sites institucionais** → sem link e sem selo, até existir modelo.
+   - Campo `modelUrl?: string` em cada serviço; se vazio, o link some. Redirecionar `/modelos/*` para `/#servicos` (301).
+6. **Menos WhatsApp, e nunca verde.**
+   - Cor do WhatsApp em todo o site: **laranja `primary`** (com ícone branco). Sai o verde `#25D366` do botão flutuante, do rodapé e do CTA final.
+   - Máximo de 4 pontos: header "Orçamento", hero (CTA primário), 1 CTA no fim de Serviços, e o botão flutuante (que também cobre o rodapé). Remover o CTA repetido do rodapé e dos cards.
+   - Flutuante: 56px, laranja, com pulso suave; a seta "voltar ao topo" fica acima dele em cinza/escuro.
+7. **Foto do hero antiga** (colagem) e `landing-pages.jpg` / `sites-institucionais.jpg` / `catalogo-produtos.jpg` etc.: sem uso. Não gerar mais imagens de serviço.
+
+### Lista curta para o Zeca (v4)
+1. Hero: slider de tela cheia com as 3 fotos; remover a colagem; texto "Atendemos todo o Brasil" no eyebrow.
+2. Serviços: cards sem imagem, com ícone e número; remover oficina e `service-images.ts`.
+3. Clientes: título "Projetos no ar"; logos de `src/assets/projects/`.
+4. Remover `/modelos/*`, `modelos.ts` e cards de demonstração; criar `modelUrl` por serviço (landing → InHouseBank; cardápio/catálogo → "Modelo em breve"); redirect 301 de `/modelos/*`.
+5. WhatsApp em laranja em todo o site; reduzir a 4 pontos; manter pulso no flutuante.
+6. Rodar lint, testes e build; conferir desktop e 390px; sem commit antes do Tuco validar.
+
 
 ## v3: o que muda (vale sobre o texto abaixo)
 **Pedido do dono:** menos valores no site; valores aparecem **uma vez só**.

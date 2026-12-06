@@ -14,7 +14,6 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
-import { Route as ModelosIdRouteImport } from './routes/modelos.$id'
 import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
 import { Route as ServicosSplatRouteImport } from './routes/servicos.$'
 
@@ -43,11 +42,6 @@ const SobreRoute = SobreRouteImport.update({
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ModelosIdRoute = ModelosIdRouteImport.update({
-  id: '/modelos/$id',
-  path: '/modelos/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServicosIndexRoute = ServicosIndexRouteImport.update({
   id: '/servicos/',
   path: '/servicos/',
@@ -65,7 +59,6 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
-  '/modelos/$id': typeof ModelosIdRoute
   '/servicos/$': typeof ServicosSplatRoute
   '/servicos/': typeof ServicosIndexRoute
 }
@@ -75,7 +68,6 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
-  '/modelos/$id': typeof ModelosIdRoute
   '/servicos/$': typeof ServicosSplatRoute
   '/servicos': typeof ServicosIndexRoute
 }
@@ -86,7 +78,6 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
-  '/modelos/$id': typeof ModelosIdRoute
   '/servicos/$': typeof ServicosSplatRoute
   '/servicos/': typeof ServicosIndexRoute
 }
@@ -98,7 +89,6 @@ export interface FileRouteTypes {
     | '/faq'
     | '/privacidade'
     | '/sobre'
-    | '/modelos/$id'
     | '/servicos/$'
     | '/servicos/'
   fileRoutesByTo: FileRoutesByTo
@@ -108,7 +98,6 @@ export interface FileRouteTypes {
     | '/faq'
     | '/privacidade'
     | '/sobre'
-    | '/modelos/$id'
     | '/servicos/$'
     | '/servicos'
   id:
@@ -118,7 +107,6 @@ export interface FileRouteTypes {
     | '/faq'
     | '/privacidade'
     | '/sobre'
-    | '/modelos/$id'
     | '/servicos/$'
     | '/servicos/'
   fileRoutesById: FileRoutesById
@@ -129,7 +117,6 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
-  ModelosIdRoute: typeof ModelosIdRoute
   ServicosSplatRoute: typeof ServicosSplatRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
 }
@@ -171,13 +158,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/modelos/$id': {
-      id: '/modelos/$id'
-      path: '/modelos/$id'
-      fullPath: '/modelos/$id'
-      preLoaderRoute: typeof ModelosIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/servicos/': {
       id: '/servicos/'
       path: '/servicos'
@@ -201,7 +181,6 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
-  ModelosIdRoute: ModelosIdRoute,
   ServicosSplatRoute: ServicosSplatRoute,
   ServicosIndexRoute: ServicosIndexRoute,
 }

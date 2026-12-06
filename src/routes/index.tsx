@@ -29,6 +29,7 @@ export const Route = createFileRoute("/")({
             name: BRAND,
             url: SITE_URL,
             telephone: `+${WHATSAPP_NUMBER}`,
+            areaServed: "BR",
             address: {
               "@type": "PostalAddress",
               addressLocality: "Limoeiro do Norte",

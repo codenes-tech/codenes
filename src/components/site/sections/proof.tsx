@@ -1,79 +1,59 @@
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 import { pt } from "@/content/pt";
 import { hasProof } from "@/content/proof";
 import type { ProofItem } from "@/content/types";
 
 function Card({ p }: { p: ProofItem }) {
-  const isModel = p.kind === "modelo";
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-6">
-      {p.image && (
-        <img
-          src={p.image}
-          alt={`Print de ${p.name}`}
-          width={1600}
-          height={1000}
-          loading="lazy"
-          className="-mx-6 -mt-6 mb-5 aspect-[16/10] w-[calc(100%+3rem)] max-w-none object-cover"
-        />
-      )}
-      <p className="eyebrow">{p.segment}</p>
-      <h3 className="mt-2 text-xl font-bold">{p.name}</h3>
-      <p className="mt-2 flex-1 text-muted-foreground">{p.result}</p>
-      {p.url &&
-        (isModel ? (
-          <Link
-            to={p.url}
-            className="mt-5 inline-flex items-center gap-2 font-semibold text-primary"
-          >
-            Ver modelo <ArrowUpRight size={16} />
-          </Link>
+    <article className="flex flex-col rounded-2xl border border-border bg-card p-6">
+      <div className="flex items-center gap-4">
+        {p.logo ? (
+          <img src={p.logo} alt={`Logo ${p.name}`} width={48} height={48} className="h-12 w-12" />
         ) : (
-          <a
-            href={p.url}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 font-semibold text-primary"
+          <span
+            aria-hidden
+            className="grid h-12 w-12 place-items-center rounded-full bg-accent font-display text-lg font-extrabold text-accent-foreground"
           >
-            Ver ao vivo <ArrowUpRight size={16} />
-          </a>
-        ))}
+            {p.name.slice(0, 1)}
+          </span>
+        )}
+        <div>
+          <h3 className="text-xl font-bold">{p.name}</h3>
+          <p className="text-sm text-muted-foreground">{p.segment}</p>
+        </div>
+        <span className="ml-auto rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
+          {p.status}
+        </span>
+      </div>
+      <p className="mt-4 flex-1 text-muted-foreground">{p.result}</p>
+      {p.url && (
+        <a
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary"
+        >
+          Ver ao vivo <ArrowUpRight size={16} />
+        </a>
+      )}
     </article>
   );
 }
 
 export function Proof() {
   if (!hasProof()) return null;
-  const projects = pt.proof.items.filter((p) => p.kind === "projeto");
-  const models = pt.proof.items.filter((p) => p.kind === "modelo");
   return (
     <section id="provas" aria-labelledby="provas-title" className="scroll-mt-20 bg-secondary">
       <div className="container-site py-20">
-        <p className="eyebrow">Clientes e projetos</p>
+        <p className="eyebrow">Projetos</p>
         <h2 id="provas-title" className="mt-4 text-3xl font-extrabold md:text-5xl">
-          Quem já confia, e modelos para você ver
+          Projetos no ar
         </h2>
-        {projects.length > 0 && (
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {projects.map((p) => (
-              <Card key={p.name} p={p} />
-            ))}
-          </div>
-        )}
-        {models.length > 0 && (
-          <>
-            <h3 className="mt-14 text-xl font-bold">Modelos de demonstração</h3>
-            <p className="mt-1 text-muted-foreground">
-              Exemplos fictícios para você ver como o seu site pode ficar.
-            </p>
-            <div className="mt-6 grid gap-6 md:grid-cols-3">
-              {models.map((p) => (
-                <Card key={p.name} p={p} />
-              ))}
-            </div>
-          </>
-        )}
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {pt.proof.items.map((p) => (
+            <Card key={p.name} p={p} />
+          ))}
+        </div>
       </div>
     </section>
   );

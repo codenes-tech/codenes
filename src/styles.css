@@ -197,7 +197,7 @@
     position: absolute;
     inset: 0;
     border-radius: 9999px;
-    background: #128c7e;
+    background: var(--color-primary);
     opacity: 0.55;
     z-index: -1;
     animation: wa-pulse 2.2s ease-out infinite;

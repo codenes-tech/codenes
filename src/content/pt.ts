@@ -1,3 +1,5 @@
+import inhousebankLogo from "@/assets/projects/inhousebank.svg";
+import inseminaaiLogo from "@/assets/projects/inseminaai.svg";
 import type { SiteContent } from "./types";
 
 /**
@@ -6,7 +8,7 @@ import type { SiteContent } from "./types";
  */
 export const pt: SiteContent = {
   hero: {
-    eyebrow: "Sites para pequenos negócios · Limoeiro do Norte e todo o Ceará",
+    eyebrow: "Sites para pequenos negócios · Atendemos todo o Brasil",
     hook: "Site bonito que não vende é só despesa.",
     value:
       "Landing pages, sites e cardápios digitais com pedido no WhatsApp. Pronto em até 7 dias.",
@@ -39,7 +41,7 @@ export const pt: SiteContent = {
         "SEO básico configurado",
       ],
       tier: "main",
-      model: "landing",
+      modelUrl: "https://inhousebank.codenes.com.br",
       priceFrom: 1200,
       priceNote: "pagamento único",
       monthly: 59,
@@ -56,7 +58,6 @@ export const pt: SiteContent = {
         "Domínio e hospedagem configurados",
       ],
       tier: "main",
-      model: "institucional",
       priceFrom: 1800,
       priceNote: "pagamento único",
       monthly: 79,
@@ -73,7 +74,6 @@ export const pt: SiteContent = {
         "Fácil de atualizar pratos e preços",
       ],
       tier: "main",
-      model: "cardapio",
       priceFrom: 300,
       priceLabel: "implantação",
       priceNote: "mais mensalidade",
@@ -91,7 +91,6 @@ export const pt: SiteContent = {
         "Link fácil de compartilhar",
       ],
       tier: "main",
-      model: "catalogo",
       priceFrom: 1500,
       priceNote: "até 30 produtos",
       monthly: 89,
@@ -108,7 +107,6 @@ export const pt: SiteContent = {
         "Personalização com sua marca",
       ],
       tier: "secondary",
-      model: "oficina",
       priceFrom: 1200,
       priceNote: "modelo pronto",
       monthly: 59,
@@ -124,7 +122,7 @@ export const pt: SiteContent = {
     title: "Resultado antes de enfeite.",
     city: "Limoeiro do Norte, CE",
     paragraphs: [
-      "A Codenes é de Limoeiro do Norte, no Ceará. A ideia surgiu para inovar pequenos e médios negócios e ajudá-los a vender mais na internet. Muita gente fica travada no digital, sem saber por onde começar ou com medo de gastar à toa, e a ideia aqui é tirar esse peso das suas costas.",
+      "A Codenes é de Limoeiro do Norte, no Ceará, e atende clientes de todo o Brasil, 100% online. A ideia surgiu para inovar pequenos e médios negócios e ajudá-los a vender mais na internet. Muita gente fica travada no digital, sem saber por onde começar ou com medo de gastar à toa, e a ideia aqui é tirar esse peso das suas costas.",
       "Cada projeto junta tecnologia, copywriting e SEO: o visual chama atenção, o texto convence e a estrutura ajuda você a ser encontrado no Google.",
       "O atendimento é direto, sem intermediários e sem linguagem complicada. Você fala com quem faz.",
     ],
@@ -157,8 +155,8 @@ export const pt: SiteContent = {
       a: "O cliente escolhe no cardápio digital e o pedido chega organizado no seu WhatsApp. Não cobramos taxa por pedido.",
     },
   ],
-  // Modelos clicáveis ou cases reais. Enquanto `published` for false ou a lista estiver vazia,
-  // a seção "Provas" e o link do menu não aparecem.
+  // Projetos reais. Enquanto `published` for false ou a lista estiver vazia,
+  // a seção "Projetos" e o link do menu não aparecem.
   proof: {
     published: true,
     items: [
@@ -167,34 +165,17 @@ export const pt: SiteContent = {
         segment: "Sistema financeiro",
         result:
           "Carnê em PDF com QR Pix por parcela e acompanhamento de retorno, lucro e patrimônio.",
-        kind: "projeto",
+        status: "No ar",
+        logo: inhousebankLogo,
+        url: "https://inhousebank.codenes.com.br",
       },
       {
         name: "Insemina aí",
         segment: "Aplicativo para o campo",
         result: "Registro de inseminações bovinas, feito para o dia a dia do produtor.",
-        kind: "projeto",
-      },
-      {
-        name: "Landing page",
-        segment: "Modelo de demonstração",
-        result: "Uma página, um objetivo: levar o visitante ao WhatsApp.",
-        kind: "modelo",
-        url: "/modelos/landing",
-      },
-      {
-        name: "Cardápio digital",
-        segment: "Modelo de demonstração",
-        result: "Categorias, pratos e pedido pelo WhatsApp.",
-        kind: "modelo",
-        url: "/modelos/cardapio",
-      },
-      {
-        name: "Catálogo de produtos",
-        segment: "Modelo de demonstração",
-        result: "Produtos com foto e preço, pedido pelo WhatsApp.",
-        kind: "modelo",
-        url: "/modelos/catalogo",
+        status: "Em desenvolvimento",
+        logo: inseminaaiLogo,
+        url: "https://inseminaai.codenes.com.br",
       },
     ],
   },
