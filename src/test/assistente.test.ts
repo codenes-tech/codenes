@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { assistente } from "@/content/assistente";
 import { buildAssistantUrl, cleanAssistantText, isValidAssistantName } from "@/domain/whatsapp";
@@ -72,5 +73,14 @@ describe("mensagem gerada", () => {
     expect(isValidAssistantName("A")).toBe(false);
     expect(isValidAssistantName("  ")).toBe(false);
     expect(isValidAssistantName("Ana")).toBe(true);
+  });
+});
+
+describe("avatar do assistente", () => {
+  it("usa o avatar de bot e não a foto do dono", () => {
+    const src = readFileSync("src/components/site/assistant.tsx", "utf8");
+    expect(src).toContain("assistente-bot.png");
+    expect(src).not.toContain("foto_nunes");
+    expect(src).toContain('alt="Assistente virtual da Codenes"');
   });
 });

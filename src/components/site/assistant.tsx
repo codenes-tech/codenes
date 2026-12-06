@@ -1,6 +1,6 @@
 import { MessageCircle, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import fotoNunes from "@/assets/foto_nunes.webp";
+import botAvatar from "@/assets/assistente-bot.png";
 import { assistente } from "@/content/assistente";
 import {
   ASSISTANT_BUSINESS_MAX,
@@ -138,8 +138,8 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
       <div className="flex h-16 shrink-0 items-center gap-3 bg-ink px-4 text-ink-foreground">
         <span className="relative shrink-0">
           <img
-            src={fotoNunes}
-            alt=""
+            src={botAvatar}
+            alt="Assistente virtual da Codenes"
             width={40}
             height={40}
             className="h-10 w-10 rounded-full object-cover object-top"

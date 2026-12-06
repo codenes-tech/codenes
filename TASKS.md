@@ -4,6 +4,10 @@ Responsáveis: Zeca (implementa), Tuco (valida), Pipa (design), Nico (preços), 
 
 ## Na fila
 
+- [ ] **Criar `contato@codenes.com.br`** com Cloudflare Email Routing (destino: Gmail novo; confirmar o e-mail de verificação) e, se quiser responder como o domínio, "Enviar e-mail como" com senha de app. Responsável: Dono. Pronto: teste de envio de fora chega no Gmail. Fazer antes de divulgar o site.
+- [ ] **Trocar o domínio `codenes.com.br` para o Worker** (apagar os A antigos e ligar o domínio). Responsável: Dono, por ordem. Ainda aponta para o Lovable.
+- [ ] **Envio de ofertas:** o site só guarda o consentimento. Antes de mandar qualquer mensagem, definir a ferramenta e atualizar a política. Responsável: Dono e Lalo.
+
 - [ ] **Revisão da política de privacidade (Lalo listou):** e-mail de contato, região do Neon, linha de troca ao abrir CNPJ ou MEI, retenção de 12 meses e resposta em 15 dias (sugestões), se o CPF será publicado, lista de cookies e fontes do Google, e revisão por advogado. Responsável: Dono. Pronto: campos `[PREENCHER]` removidos e parecer do advogado.
 - [ ] **Aceite do formulário:** linkar `/privacidade` e subir `CONSENT_VERSION` quando o texto mudar. Responsável: Zeca.
 - [ ] **Assistente, painel sobre o formulário no mobile:** o painel pode cobrir o formulário em 390 px se aberto com ele à vista. Ideia: recolher ao chegar em `#contato`. Responsável: Zeca, se o dono aprovar.

@@ -45,6 +45,7 @@ export function Contact() {
     const parsed = leadSchema.safeParse({
       ...Object.fromEntries(form),
       consent: form.get("consent") === "on",
+      marketing: form.get("marketing") === "on",
     });
     const errs: Errors = {};
     if (!parsed.success)
@@ -177,6 +178,17 @@ export function Contact() {
               </span>
             </label>
             {err("consent")}
+            <label className="flex items-start gap-3 text-sm">
+              <input
+                name="marketing"
+                type="checkbox"
+                className="mt-1 h-4 w-4 accent-[var(--primary)]"
+              />
+              <span>
+                Quero receber novidades e ofertas da Codenes{" "}
+                <span className="text-ink-muted">(opcional; você pode sair quando quiser)</span>
+              </span>
+            </label>
             {errors.form && (
               <p
                 role="alert"

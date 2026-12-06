@@ -1,5 +1,5 @@
 import { leads } from "../../drizzle/schema";
-import { CONSENT_VERSION, type Lead } from "@/domain/whatsapp";
+import { CONSENT_VERSION, MARKETING_CONSENT_VERSION, type Lead } from "@/domain/whatsapp";
 
 /** Subconjunto do cliente Drizzle usado aqui; permite testar sem banco. */
 export type LeadsDb = {
@@ -17,5 +17,8 @@ export async function insertLead(db: LeadsDb, lead: Lead, now: Date = new Date()
     message: lead.message || null,
     consentAt: now,
     consentVersion: CONSENT_VERSION,
+    marketingConsent: lead.marketing,
+    marketingConsentAt: lead.marketing ? now : null,
+    marketingConsentVersion: lead.marketing ? MARKETING_CONSENT_VERSION : null,
   });
 }

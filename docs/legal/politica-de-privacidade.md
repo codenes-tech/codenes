@@ -1,13 +1,13 @@
-> **RASCUNHO, SUJEITO A REVISÃO JURÍDICA. Não é parecer jurídico.** Itens `[PREENCHER: ...]` só o dono sabe. Itens "sugestão" e "a confirmar com advogado" não foram verificados.
+> **RASCUNHO, SUJEITO A REVISÃO JURÍDICA. Não é parecer jurídico.** Itens "sugestão" e "a confirmar com advogado" não foram verificados.
 
 # Política de Privacidade — Codenes
 
 Última atualização: 06/12/2026 (rascunho)
 
 ## 1. Quem somos (controlador)
-Codenes é o nome fantasia de Wesley Nunes, profissional autônomo (pessoa física), com sede em Limoeiro do Norte, Ceará, Brasil. CPF/CNPJ: [PREENCHER: decidir se o CPF será publicado; a confirmar com advogado].
-Contato sobre privacidade e pedidos de titulares: [PREENCHER: e-mail de contato da Codenes].
-Quando houver CNPJ ou MEI, esta política será atualizada com a razão social e o número. [PREENCHER: trocar esta linha ao abrir CNPJ/MEI]
+Codenes é o nome fantasia de Wesley Nunes, profissional autônomo (pessoa física), com sede em Limoeiro do Norte, Ceará, Brasil. Não publicamos o CPF nesta política; quando houver CNPJ, ele será informado aqui.
+Contato sobre privacidade e pedidos de titulares: contato@codenes.com.br.
+Quando houver CNPJ ou MEI, esta política será atualizada com a razão social e o número.
 
 ## 2. Dados que coletamos
 **No formulário de orçamento** (site codenes.com.br):
@@ -27,16 +27,15 @@ Pedimos que não envie dados sensíveis (saúde, religião, política etc.) nem 
 - Responder ao seu pedido de orçamento e conversar sobre ele pelo WhatsApp.
 - Comprovar que você aceitou ser contatado.
 - Proteger o formulário contra abuso (limite de envios por origem, aplicado na hora do envio, sem guardar o IP no banco — a confirmar na implementação).
-Não vendemos seus dados. Não enviaremos ofertas ou novidades sem pedir seu consentimento separado.
+Não vendemos seus dados. Com o seu consentimento separado e opcional (caixa própria, desmarcada de início), podemos enviar ofertas e novidades pelo WhatsApp ou e-mail. Você pode retirar esse consentimento a qualquer momento, e o orçamento não depende dele.
 
 ## 4. Base legal (LGPD)
 Proposta: o tratamento necessário para atender seu pedido de orçamento, a seu pedido, e o seu consentimento (aceite no formulário). Qual base citar e com qual artigo: **a confirmar com advogado**.
 
 ## 5. Com quem os dados passam
-- **Neon** (banco de dados): guarda os pedidos do formulário. Região do servidor: [PREENCHER: conferir no painel do Neon].
+- **Neon** (banco de dados): guarda os pedidos do formulário. Região do servidor: AWS South America East 1 (São Paulo, Brasil), conforme o painel do Neon.
 - **Cloudflare**: hospeda e entrega o site.
 - **WhatsApp/Meta**: ao falar conosco pelo WhatsApp, seus dados também são tratados pela Meta, conforme os termos e a política de privacidade dela, que não controlamos.
-- **Google Fonts**: fornece as fontes do site (ver item 7).
 Alguns desses provedores podem operar fora do Brasil (transferência internacional). Texto exigido: **a confirmar com advogado**.
 
 ## 6. Por quanto tempo guardamos (sugestão)
@@ -51,13 +50,13 @@ Verificado no código do site em 06/12/2026. Não usamos cookies de publicidade 
 - **Tema (`codenes-theme`)**: localStorage; guarda sua escolha de tema escuro/claro. Fica até você limpar o navegador. Essencial para a preferência funcionar.
 - **Balão do WhatsApp (`codenes-wa-balloon`)**: localStorage; guarda a data em que você fechou o balão, para ele não reaparecer por 60 dias.
 - **Barra lateral (`sidebar_state`)**: cookie de preferência de interface, validade de 7 dias; só é gravado se esse componente for usado.
-- **Google Fonts**: as fontes (Figtree e Syne) são carregadas dos servidores do Google. Ao abrir o site, seu navegador se conecta ao Google e seu endereço IP pode ser enviado a ele.
+- **Fontes (Figtree e Syne)**: são servidas pelo próprio site, sem conexão com o Google ou outro serviço externo.
 - **Analytics e pixels:** **nenhum instalado hoje** (sem Google Analytics, Plausible, Meta Pixel etc.). Se instalarmos algum, esta política será atualizada antes e avaliaremos pedir seu consentimento.
 
-Banner de consentimento: nesse cenário (só preferências de interface e fontes externas), **a confirmar com advogado** se é exigido. Hospedar as fontes no próprio site eliminaria o envio de IP ao Google.
+Banner de consentimento: nesse cenário (só preferências de interface guardadas no seu aparelho, sem serviços externos de rastreamento), **a confirmar com advogado** se é exigido.
 
 ## 8. Seus direitos
-Você pode pedir: confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre com quem compartilhamos, e revogar seu consentimento. Escreva para [PREENCHER: e-mail de contato da Codenes], informando seu nome e WhatsApp usados. **Sugestão de prazo de resposta: até 15 dias** (prazo legal a confirmar com advogado). Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
+Você pode pedir: confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre com quem compartilhamos, e revogar seu consentimento. Escreva para contato@codenes.com.br, informando seu nome e WhatsApp usados. **Sugestão de prazo de resposta: até 15 dias** (prazo legal a confirmar com advogado). Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
 
 ## 9. Segurança
 O site usa HTTPS e o acesso ao banco é restrito. Nenhum sistema é totalmente seguro; em caso de incidente relevante, avisaremos os afetados e a ANPD quando a lei exigir (a confirmar com advogado).

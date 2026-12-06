@@ -6,6 +6,11 @@ Marcos do produto Codenes.
 
 ### Adicionado
 
+- Avatar de robô no cabeçalho do assistente de mensagem (a foto do dono fica só no Sobre).
+- Opt-in separado de ofertas no formulário: caixa desmarcada e opcional. Grava consentimento, data e versão (migration `0002_oferta_opt_in`, só aditiva). Não há envio de ofertas ainda.
+- Fontes Figtree e Syne servidas do próprio site. Nenhuma requisição ao Google Fonts.
+- Contato na política: `contato@codenes.com.br` (ainda a criar com Cloudflare Email Routing).
+
 - Assistente de mensagem no botão do WhatsApp: roteiro fixo, sem IA e sem gravar nada. Pergunta serviço, nome e negócio (opcional) e abre o WhatsApp com a mensagem pronta. Fecha com X ou Esc.
 - Política de privacidade completa, com seção de cookies e armazenamento local (tema, balão, `sidebar_state`, Google Fonts). Campos ainda em `[PREENCHER]`, em rascunho.
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { insertLead, type LeadsDb } from "@/lib/leads.server";
-import { CONSENT_VERSION, leadSchema } from "@/domain/whatsapp";
+import { CONSENT_VERSION, MARKETING_CONSENT_VERSION, leadSchema } from "@/domain/whatsapp";
 import { createRateLimiter } from "@/lib/rate-limit";
 
 function fakeDb() {
@@ -28,6 +28,9 @@ describe("insertLead", () => {
       message: "Quero um cardápio",
       consentAt: now,
       consentVersion: CONSENT_VERSION,
+      marketingConsent: false,
+      marketingConsentAt: null,
+      marketingConsentVersion: null,
     });
   });
 
@@ -62,5 +65,42 @@ describe("rate limit", () => {
     expect(rl.allow("ip", 20)).toBe(false);
     expect(rl.allow("outro", 20)).toBe(true);
     expect(rl.allow("ip", 1500)).toBe(true);
+  });
+});
+
+describe("opt-in de novidades e ofertas", () => {
+  it("é opcional e vale false quando não vem no envio", () => {
+    expect(leadSchema.parse(base).marketing).toBe(false);
+    expect(leadSchema.safeParse({ ...base, marketing: "on" }).success).toBe(false);
+  });
+
+  it("marcado: grava booleano, data e versão do texto", async () => {
+    const { db, values } = fakeDb();
+    const now = new Date("2026-12-06T12:00:00Z");
+    await insertLead(db, leadSchema.parse({ ...base, marketing: true }), now);
+    expect(values).toHaveBeenCalledWith(
+      expect.objectContaining({
+        marketingConsent: true,
+        marketingConsentAt: now,
+        marketingConsentVersion: MARKETING_CONSENT_VERSION,
+      }),
+    );
+  });
+
+  it("desmarcado: não grava data nem versão", async () => {
+    const { db, values } = fakeDb();
+    await insertLead(db, leadSchema.parse({ ...base, marketing: false }));
+    expect(values).toHaveBeenCalledWith(
+      expect.objectContaining({
+        marketingConsent: false,
+        marketingConsentAt: null,
+        marketingConsentVersion: null,
+      }),
+    );
+  });
+
+  it("o aceite principal continua obrigatório mesmo com o opt-in marcado", () => {
+    const { consent: _omit, ...semAceite } = base;
+    expect(leadSchema.safeParse({ ...semAceite, marketing: true }).success).toBe(false);
   });
 });

@@ -5,6 +5,9 @@ import { isValidPhone } from "./phone";
 /** Versão do texto do aceite LGPD gravada junto do lead. Mude ao alterar o texto ou a política. */
 export const CONSENT_VERSION = "2026-12-06-rascunho";
 
+/** Versão do texto da caixa opcional de novidades e ofertas (consentimento separado, desmarcado). */
+export const MARKETING_CONSENT_VERSION = "2026-12-06-ofertas-rascunho";
+
 export const SEGMENTS = [
   "Landing page",
   "Site institucional",
@@ -24,6 +27,8 @@ export const leadSchema = z.object({
   segment: z.enum(SEGMENTS, { error: "Escolha o serviço" }),
   message: z.string().trim().max(500, "Use no máximo 500 caracteres").optional().default(""),
   consent: z.literal(true, { error: "Aceite para enviarmos o orçamento" }),
+  /** Opt-in opcional de novidades e ofertas. Sem marcação, vale false. */
+  marketing: z.boolean().optional().default(false),
   /** Honeypot: campo oculto no formulário; humanos deixam vazio. */
   website: z.string().max(200).optional().default(""),
 });
