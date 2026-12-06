@@ -1,16 +1,23 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+# Codenes
 
-## Project rules
-- Public copy lives in `src/content/pt.ts` typed by `src/content/types.ts`; why: keeps a second language addable without touching components.
-- Pure business logic (brand guard, WhatsApp lead message) lives in `src/domain/` with tests in `src/test/`; why: testable without React.
-- Contact form validates with zod, saves to `public.leads` (anon INSERT only, no reads) via the `submitLead` server fn in `src/lib/leads.functions.ts`, then shows an in-page confirmation (no wa.me redirect); why: lead capture without exposing data.
-- Theme: light default, `.dark` class persisted in localStorage via inline script in root; why: avoid flash.
+Site de vendas da Codenes: landing pages, catálogos digitais, cardápios e sites para pequenas e médias empresas. Páginas: `/`, `/servicos`, `/servicos/$id`, `/sobre`, `/faq`, `/contato`. O formulário de contato grava o lead no Neon.
+
+Leia `docs/principios.md` antes de qualquer tarefa. Estado atual em `docs/estado-atual.md`.
+
+Specs em `docs/specs`. Sprints em `docs/sprints`. Arquitetura em `docs/arquitetura.md`.
+
+Skills em `.claude/skills` (o mesmo conteúdo aparece em `.cursor/skills`, que é um link): escrever spec, revisar spec, implementar spec (teste antes do código e da refatoração) e planejar sprint.
+
+Não inventar regra. Não alterar o design sem pedido. Não commit nem push sem pedido. Dúvida: perguntar.
+
+Cada mudança de comportamento, UI ou fluxo atualiza a spec correspondente em `docs/specs` no mesmo trabalho, além de `docs/estado-atual.md` e `docs/CHANGELOG.md`.
+
+Comandos: `make help` lista tudo; `make ci` roda lint, testes com coverage e build (o mesmo do GitHub Actions). Push em `master` faz deploy automático no Cloudflare.
+
+## Regras da aplicação
+
+- Textos públicos ficam em `src/content/pt.ts`, tipados por `src/content/types.ts`; assim um segundo idioma entra sem mexer nos componentes.
+- Lógica pura (guarda de marca, mensagem de WhatsApp, telefone) fica em `src/domain/`, com testes em `src/test/`; testável sem React.
+- O formulário valida com zod, grava em `public.leads` (Neon, via Drizzle) pela server function `submitLead` em `src/lib/leads.functions.ts` e mostra confirmação na própria página (sem redirecionar ao wa.me). Código de banco fica em `*.server.ts`; a string de conexão vem de `DATABASE_URL`, nunca no repositório.
+- Tema: claro por padrão, classe `.dark` persistida no localStorage por script inline na raiz, para evitar flash.
+- `src/routeTree.gen.ts` é gerado pelo TanStack Router: não editar à mão.

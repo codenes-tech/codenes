@@ -1,26 +1,38 @@
 # Codenes
 
-Implement exactly the screenshot and nothing else
+Site da Codenes: landing única com serviços (landing pages, sites institucionais, cardápio digital, catálogo de produtos e modelo de oficina), preços, FAQ e formulário de contato que grava leads no Neon. Stack: TanStack Start (SSR) + React 19 + Tailwind 4, publicado em Cloudflare Workers.
 
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://codenes.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/65b20c7f-7f0a-4a16-89d8-858a0c8b5842).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Como instalar e rodar
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+make env-example   # cria .docker/.env (preencha DATABASE_URL)
+make docker-dev    # Vite em http://localhost:5181 (ou "Reopen in Container")
+make docker-dev-down  # para o ambiente de dev
 ```
+
+`make help` lista todos os alvos.
+
+## Como testar
+
+```sh
+make ci            # lint + testes com coverage + build
+```
+
+Postgres local de teste sobe no Dev Container (porta 5434 no host).
+
+## Deploy
+
+Push em `master` roda lint, testes e build e publica o Worker `codenes` pelo GitHub Actions. Secrets do repositório: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` e `DATABASE_URL` (Neon, pooling), que o deploy envia ao Worker.
+
+Antes de publicar, o deploy roda `drizzle-kit migrate` com o `DATABASE_URL` do secret, aplicando as migrations no Neon de produção (inclusive `0001_consent_lgpd`).
+
+## Estrutura de pastas
+
+- `src/routes/`: páginas (`index` é a landing única; `privacidade` renderiza o rascunho da política).
+- `src/content/`: textos e preços (`pt.ts`).
+- `src/lib/`: servidor do formulário (`leads.server.ts`, `leads.functions.ts`), rate limit e markdown.
+- `src/domain/`: regras de negócio puras (ex.: `whatsapp.ts`).
+- `drizzle/`: schema e migrations do Neon.
+- `docs/`: specs (`docs/specs`), sprints, `estado-atual.md`, `roadmap.md`, `legal/` (política e checklist LGPD, em rascunho).
+- `TASKS.md`: fila de tarefas e pendências.
+- `CHANGELOG` em `docs/CHANGELOG.md`.

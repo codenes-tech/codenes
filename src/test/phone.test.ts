@@ -16,11 +16,12 @@ describe("phone mask", () => {
 });
 
 describe("lead limits", () => {
-  const base = { name: "Ana", phone: "(88) 99999-0000", segment: "Oficina" };
-  it("instagram max 30 with optional @", () => {
-    expect(leadSchema.safeParse({ ...base, instagram: "@loja" }).success).toBe(true);
-    expect(leadSchema.safeParse({ ...base, instagram: "a".repeat(31) }).success).toBe(false);
-  });
+  const base = {
+    name: "Ana",
+    phone: "(88) 99999-0000",
+    segment: "Site para oficina",
+    consent: true,
+  };
   it("name max 80, message max 500", () => {
     expect(leadSchema.safeParse({ ...base, name: "a".repeat(81) }).success).toBe(false);
     expect(leadSchema.safeParse({ ...base, message: "a".repeat(501) }).success).toBe(false);

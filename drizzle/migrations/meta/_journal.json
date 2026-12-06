@@ -5,8 +5,15 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1792801206463,
-      "tag": "0000_create_leads_table",
+      "when": 1796306833056,
+      "tag": "0000_create_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796527131806,
+      "tag": "0001_consent_lgpd",
       "breakpoints": true
     }
   ]

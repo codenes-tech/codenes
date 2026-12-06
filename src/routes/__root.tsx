@@ -8,10 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Footer, Header, WhatsappFloat } from "@/components/site/layout";
 import { THEME_SCRIPT } from "@/components/site/theme";
 import { LINKEDIN_URL, SITE_URL } from "@/domain/brand";
@@ -41,9 +40,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -82,7 +78,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Codenes | Sites que vendem" },
-      { name: "description", content: "Sites, landing pages e cardápios digitais para pequenas e médias empresas." },
+      {
+        name: "description",
+        content: "Sites, landing pages e cardápios digitais para pequenas e médias empresas.",
+      },
       { name: "author", content: "Wesley Nunes Lima" },
       { property: "og:site_name", content: "Codenes" },
       { property: "og:locale", content: "pt_BR" },
@@ -95,7 +94,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
     scripts: [
       { children: THEME_SCRIPT },
@@ -108,7 +109,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           url: SITE_URL,
           founder: { "@type": "Person", name: "Wesley Nunes Lima" },
           sameAs: [LINKEDIN_URL],
-          contactPoint: { "@type": "ContactPoint", contactType: "sales", availableLanguage: "Portuguese" },
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "sales",
+            availableLanguage: "Portuguese",
+          },
         }),
       },
     ],
@@ -139,8 +144,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:font-semibold focus:text-primary-foreground"
+        >
+          Ir para o conteúdo
+        </a>
         <Header />
-        <main className="flex-1">
+        <main id="conteudo" tabIndex={-1} className="flex-1 outline-none">
           <Outlet />
         </main>
         <Footer />

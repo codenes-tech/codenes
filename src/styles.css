@@ -100,7 +100,10 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
@@ -135,7 +138,9 @@
   font-weight: 600;
   background: var(--color-primary);
   color: var(--color-primary-foreground);
-  transition: transform 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
   &:hover {
     filter: brightness(1.07);
     transform: translateY(-1px);
@@ -168,5 +173,19 @@
   &:focus {
     outline: 2px solid var(--color-ring);
     outline-offset: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer base {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }

@@ -5,8 +5,8 @@ import { buildWhatsappUrl, leadSchema } from "@/domain/whatsapp";
 const valid = {
   name: "Ana",
   phone: "(88) 99999-0000",
-  segment: "Oficina",
-  instagram: "",
+  segment: "Site para oficina",
+  consent: true,
   message: "",
 } as const;
 
@@ -24,25 +24,27 @@ describe("whatsapp lead", () => {
     expect(url.startsWith("https://wa.me/5588999375708?text=")).toBe(true);
     const text = decodeURIComponent(url.split("text=")[1] ?? "");
     expect(text).toContain("Ana");
-    expect(text).toContain("Oficina");
+    expect(text).toContain("Site para oficina");
     expect(text).not.toContain("secret");
   });
 
-  it("includes instagram and objective only when filled", () => {
-    const empty = decodeURIComponent(buildWhatsappUrl(leadSchema.parse(valid)).split("text=")[1] ?? "");
-    expect(empty).not.toContain("Instagram");
+  it("includes the objective only when filled", () => {
+    const empty = decodeURIComponent(
+      buildWhatsappUrl(leadSchema.parse(valid)).split("text=")[1] ?? "",
+    );
     expect(empty).not.toContain("Objetivo");
     const filled = decodeURIComponent(
-      buildWhatsappUrl(leadSchema.parse({ ...valid, instagram: "@lojadaana", message: "Quero um catálogo" })).split("text=")[1] ?? "",
+      buildWhatsappUrl(leadSchema.parse({ ...valid, message: "Quero um catálogo" })).split(
+        "text=",
+      )[1] ?? "",
     );
-    expect(filled).toContain("@lojadaana");
     expect(filled).toContain("Quero um catálogo");
   });
 
-  it("requires name, phone and segment; instagram and message are optional", () => {
+  it("requires name, phone and segment; message is optional", () => {
     expect(leadSchema.safeParse({ ...valid, name: "" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...valid, phone: "123" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...valid, segment: "x" }).success).toBe(false);
-    expect(leadSchema.safeParse({ ...valid, instagram: undefined, message: undefined }).success).toBe(true);
+    expect(leadSchema.safeParse({ ...valid, message: undefined }).success).toBe(true);
   });
 });

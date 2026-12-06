@@ -31,3 +31,10 @@ dist-ssr
 *.sln
 *.sw?
 .env
+coverage
+.wrangler
+
+.docker/.env
+.dev.vars
+core
+core.*
