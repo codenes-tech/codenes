@@ -220,3 +220,74 @@ Rotas públicas `/modelos/landing`, `/modelos/cardapio`, `/modelos/catalogo`, p�
 
 ## Fora de escopo
 Logo, paleta e fontes (já aprovadas). Valores de preço (Nico).
+
+---
+
+## v5: Assistente de mensagem (mini chat do balão do WhatsApp)
+Roteiro fixo, **sem IA e sem gravar nada** (nem banco, nem localStorage com dados do visitante). O balão que já existe passa a abrir este painel. Fonte e cores do site; **sem verde**.
+
+### Entrada
+- Clicar no balão ou no botão flutuante abre o painel. O balão de convite fecha ao abrir (continua gravando só o "fechado" por 60 dias, como hoje).
+- O botão flutuante vira "X" enquanto o painel está aberto (`aria-label="Fechar conversa"`).
+
+### Painel
+- **Posição:** `fixed`, ancorado ao botão: `right-4 bottom-24` (acima do botão de 56px). A seta "voltar ao topo" fica escondida enquanto o painel está aberto.
+- **Tamanho:** desktop 360 × até 520px (`max-h-[min(520px,calc(100svh-7rem))]`). **Mobile 390px:** largura `calc(100vw-2rem)` (358px), altura máx. `min(70svh, 480px)`, sempre com 1rem de margem; nunca ocupa a tela inteira. Não cobre o header: `top` mínimo de 5rem.
+- **Sem overlay escuro** e sem travar a rolagem da página (é um painel, não um modal): o visitante pode seguir lendo e o formulário continua acessível. Se a altura útil for menor que 420px (celular deitado), o painel vira tela cheia com botão fechar.
+- **Estilo:** cartão `rounded-2xl`, borda `border`, sombra `shadow-xl`. Tema claro: fundo `card`. Tema escuro: fundo `ink`. Fonte do corpo do site (não a `font-display` nos textos de mensagem; `font-display` só no nome do cabeçalho).
+
+### Cabeçalho (64px, fundo `ink`, texto `ink-foreground`)
+- Foto do dono redonda 40×40 (a mesma `foto_nunes.webp` do Sobre, `object-cover`, rosto no topo), com ponto de status laranja 10px no canto (`primary`, não verde).
+- Duas linhas: **Codenes** (`font-display`, 16px) e **online** (12px, `ink-muted`). Texto exato: "Codenes · online".
+- Botão fechar "X" à direita, alvo 44×44, `aria-label="Fechar conversa"`.
+
+### Corpo (rolável, `aria-live="polite"`, `role="log"`)
+Mensagens da Codenes: balão à esquerda, `bg-secondary`, texto `foreground`, `rounded-2xl rounded-tl-sm`, 14–15px. Respostas do visitante: balão à direita, `bg-primary` com texto branco (contraste conferido em ≥ 4.5:1; se faltar, escurecer o `primary` só neste balão). Digitando: 3 pontinhos por 600 ms antes de cada mensagem da Codenes (sem animação em `prefers-reduced-motion`: mensagem aparece direto).
+
+### Roteiro (textos fixos em `src/content/assistente.ts`)
+| Passo | Codenes diz | Visitante responde com |
+|---|---|---|
+| 1 Saudação | "Oi! Em que posso ajudar?" | (segue direto ao passo 2) |
+| 2 Serviço | "Qual serviço você procura?" | 6 botões em chips: Landing page · Site institucional · Cardápio digital · Catálogo de produtos · Oficina · Barbearia. Mais um chip "Outro assunto". |
+| 3 Nome | "Qual é o seu nome?" | Campo de texto (obrigatório, 2–60 caracteres, `autocomplete="given-name"`) + botão "Enviar" |
+| 4 Negócio | "E qual é o seu negócio? (opcional)" | Campo de texto (até 80 caracteres, `autocomplete="organization"`) + botões "Enviar" e "Pular" |
+| 5 Final | "Perfeito, {nome}! Toque abaixo e continue a conversa no WhatsApp." | Botão grande "Continuar no WhatsApp" (`btn-primary`, ícone WhatsApp branco, laranja) |
+
+- Cada resposta vira um balão do visitante (chip escolhido ou texto digitado) antes da próxima pergunta.
+- Botão discreto "Recomeçar" (texto, 12px) no rodapé a partir do passo 3. Aparece também "Voltar" para editar o serviço.
+- **Mensagem pré-escrita (wa.me):**
+  - Com negócio: `Oi, sou {nome}, tenho {negócio} e quero {serviço}.`
+  - Sem negócio: `Oi, sou {nome} e quero {serviço}.`
+  - "Outro assunto": `Oi, sou {nome}. Quero conversar sobre um projeto.`
+  - Usar `encodeURIComponent` e o número já configurado em `src/domain/whatsapp.ts`. Abre em nova aba, `rel="noopener noreferrer"`.
+- Texto de apoio abaixo do botão final (12px, `muted-foreground`): "Só abrimos o WhatsApp com a mensagem pronta. Não guardamos o que você digitou aqui."
+
+### Sem gravar
+- Nenhum POST, nenhum evento com nome ou negócio, nada em `localStorage`/cookie (exceto o "balão fechado" já existente). Estado vive só em memória do componente.
+- Analytics, se houver, registra apenas eventos sem dados pessoais: `assistente_aberto`, `assistente_servico` (id do serviço), `assistente_whatsapp`.
+- Como nada é gravado, **não pede aceite LGPD**; a nota de apoio acima basta. Texto do nome e do negócio são tratados como texto puro (sem HTML), limitados em tamanho.
+
+### Estados e comportamento
+- **Fechado:** só o botão flutuante (laranja, pulso suave como hoje).
+- **Abrindo:** painel sobe e aparece (180 ms, `translate-y-2` → 0 + opacidade). Em `prefers-reduced-motion`: aparece sem animação.
+- **Aberto:** foco vai para o painel (título "Conversa com a Codenes" como `aria-labelledby`) e, no passo com campo, para o campo.
+- **Fechar:** botão X, tecla **Esc** e clique no botão flutuante. O foco volta ao botão flutuante. Reabrir recomeça do passo 1 (sem memória).
+- **Erro de campo:** nome vazio ou muito curto → mensagem curta abaixo do campo "Digite seu nome (mínimo 2 letras)." em `destructive`, com `aria-invalid` e `aria-describedby`.
+- **Vazio/sem JS:** o botão flutuante continua sendo um link direto `wa.me` (`href` real) como fallback; com JS, o clique é interceptado para abrir o painel.
+
+### Acessibilidade
+- Painel `role="dialog"` **não modal** (`aria-modal="false"`), `aria-labelledby`, sem prender o foco; Tab sai do painel normalmente e não some ao navegar.
+- Ordem de foco: X → mensagens (não focáveis) → chips/campo → ações. Foco visível `ring-2 ring-primary`.
+- Chips são `<button>`; alvo ≥ 44px. Ícones decorativos com `aria-hidden`. Foto com `alt=""` (decorativa) e nome no texto.
+- Contraste ≥ 4.5:1 nos dois temas; conferir `ink-muted` sobre `ink` e texto branco sobre `primary`.
+- Zoom 200% e tela de 320px sem rolagem horizontal.
+
+### Lista curta para o Zeca (v5)
+1. Criar `src/components/site/assistente.tsx` (painel + máquina de estados com 5 passos) e `src/content/assistente.ts` (textos e serviços, na mesma lista de `pt.ts`: Landing page, Site institucional, Cardápio digital, Catálogo de produtos, Oficina, Barbearia + Outro assunto).
+2. Ligar o balão e o botão flutuante ao painel (link `wa.me` como fallback sem JS); esconder a seta "voltar ao topo" enquanto aberto.
+3. Cabeçalho com a foto do Sobre (`foto_nunes.webp`), "Codenes · online" e ponto laranja.
+4. `buildAssistantUrl({ nome, negocio, servico })` em `src/domain/whatsapp.ts`, com limites e `encodeURIComponent`, e testes (com/sem negócio, "Outro assunto", nome com acento e caracteres especiais).
+5. Esc, X e clique no botão fecham e devolvem o foco; sem overlay, sem travar rolagem; layout 358px no mobile sem cobrir o formulário.
+6. `prefers-reduced-motion`: sem digitando animado e sem transição.
+7. Nada de POST/localStorage com dados do visitante; só eventos de analytics sem dados pessoais.
+8. Lint, testes, build; conferir em 390px e no tema escuro; o Tuco valida antes do push.

@@ -1,39 +1,42 @@
 > **RASCUNHO, SUJEITO A REVISÃO JURÍDICA. Não é parecer jurídico nem afirma conformidade.** Levantamento para um advogado humano.
 
-# Checklist LGPD — formulário de orçamento (codenes)
+# Checklist LGPD — codenes (atualizado 06/12/2026)
 
-## Verificado no código (06/12/2026)
-- Campos: nome, WhatsApp, serviço (`segment`), mensagem; existe também `instagram` no insert (conferir se aparece no formulário).
-- Destino: tabela `leads` no Neon (Postgres).
-- Aceite: checkbox "Autorizo a Codenes a usar meu nome e WhatsApp apenas para responder a este orçamento." **Sem link para política.** Validado só no navegador (`contact.tsx`).
-- O aceite **não é gravado** (sem data/hora/versão do texto): dificulta comprovar consentimento.
-- Cookies/storage: localStorage `codenes-theme`; cookie `sidebar_state` (componente de UI); Google Fonts externo. Sem GA/Plausible instalados (só gancho em `src/lib/analytics.ts`).
-- Não verifiquei: logs da Cloudflare/Neon, região do banco, backups, quem tem acesso ao banco.
+## Verificado no código
+- Formulário grava em `leads` (Neon): nome, telefone, serviço (`segment`), mensagem, `consent_at` e `consent_version` (`2026-12-06-rascunho`). Coluna `instagram` existe, mas o campo saiu do formulário.
+- Há campo-isca anti-spam (`website`) e limite de envios por IP em memória (IP não vai ao banco).
+- Assistente de mensagem (roteiro fixo): segundo a spec da Pipa e o pedido do Teco, nome e negócio só montam a URL do WhatsApp, sem rede e sem gravação. **Reverificar após a implementação do Zeca** (Tuco valida).
+- Armazenamento local: `codenes-theme` (localStorage), `codenes-wa-balloon` (localStorage, 60 dias), cookie `sidebar_state` (7 dias), Google Fonts externo. Sem analytics/pixel (só o gancho em `src/lib/analytics.ts`, inativo).
+- Não verifiquei: logs da Cloudflare/Neon, região do banco, backups, acessos ao banco, se o checkbox já linka `/privacidade`.
 
 ## Checklist
 | # | Item | Situação | Quem |
 |---|---|---|---|
-| 1 | Definir controlador (MEI/CNPJ) e e-mail do titular | Pendente | Dono |
-| 2 | Publicar política e linkar no checkbox e no rodapé | Pendente | Zeca, após texto aprovado |
-| 3 | Base legal (consentimento vs. procedimentos preliminares a contrato) | A confirmar com advogado | Advogado |
-| 4 | Gravar prova do aceite (data/hora, versão do texto) | Não existe | Zeca |
-| 5 | Validar aceite também no servidor | Não existe (Tuco já avaliando) | Zeca |
-| 6 | Prazo de retenção e rotina de exclusão | Indefinido | Dono + advogado |
-| 7 | Canal e prazo para pedidos do titular | Pendente | Dono |
-| 8 | Operadores (Neon, Cloudflare, Meta) e transferência internacional | A confirmar com advogado | Advogado |
-| 9 | Dados sensíveis/de terceiros na mensagem livre: aviso no campo | Sem aviso | Zeca |
-| 10 | Analytics: se instalar, atualizar política e avaliar banner de cookies | Não instalado | Dono/Duda |
-| 11 | Google Fonts: hospedar localmente evitaria envio de IP ao Google | Opcional | Zeca |
-| 12 | WhatsApp: usar o número só para responder o orçamento; não adicionar em listas/difusão sem consentimento próprio | Regra interna | Dono |
-| 13 | Registro simples das operações de tratamento | Pendente | Dono |
-| 14 | Plano para incidente de segurança (quem avisa quem) | Pendente | Dono + advogado |
-| 15 | Controle de acesso ao Neon (quem tem a senha, rotação) | Não verificado | Dono/Zeca |
+| 1 | Controlador: "Codenes, nome fantasia de Wesley Nunes"; trocar ao abrir CNPJ/MEI | Texto pronto; trocar depois | Dono |
+| 2 | E-mail de contato do titular | [PREENCHER] | Dono |
+| 3 | Publicar CPF ou não na política | [PREENCHER]; a confirmar com advogado | Dono + advogado |
+| 4 | Link da política no checkbox e no rodapé | Reverificar | Zeca |
+| 5 | Aceite gravado com data e versão | Feito no schema; subir `consent_version` a cada mudança do texto | Zeca |
+| 6 | Validar aceite no servidor | Reverificar com o Tuco | Zeca/Tuco |
+| 7 | Base legal e artigo | A confirmar com advogado | Advogado |
+| 8 | Retenção: 12 meses (sugestão) e rotina de exclusão | Sugestão; rotina não existe | Dono + Zeca |
+| 9 | Resposta a titulares: 15 dias (sugestão) | Sugestão | Dono + advogado |
+| 10 | Operadores e transferência internacional (Neon, Cloudflare, Meta, Google Fonts) | A confirmar com advogado | Advogado |
+| 11 | Região do Neon | [PREENCHER] | Dono |
+| 12 | Banner de cookies: só preferências locais e fontes externas | A confirmar com advogado | Advogado |
+| 13 | Hospedar fontes localmente (evita IP ao Google) | Opcional | Zeca |
+| 14 | Instalar analytics/pixel exige atualizar política e avaliar consentimento | Regra | Dono/Duda |
+| 15 | WhatsApp: usar o contato só para o orçamento; sem listas ou difusão sem consentimento próprio | Regra interna | Dono |
+| 16 | Aviso para não enviar dado sensível na mensagem | Política tem; reverificar no formulário | Zeca |
+| 17 | Registro simples das operações de tratamento | Pendente | Dono |
+| 18 | Plano de incidente e acesso ao Neon (quem tem senha, rotação) | Não verificado | Dono/Zeca |
+| 19 | Remover `noindex` de `/privacidade` só após revisão do advogado | Regra | Zeca |
 
 ## Perguntas para o advogado
-1. Qual base legal usar para orçamento por formulário e conversa no WhatsApp?
-2. Um MEI precisa de encarregado (DPO)? Qual contato publicar?
+1. Qual base legal usar para orçamento por formulário, assistente e WhatsApp?
+2. Pessoa física autônoma: precisa publicar CPF? Quem é o contato do titular?
 3. Prazo de retenção razoável para leads que não fecharam?
-4. Como redigir a transferência internacional (Neon/Cloudflare/Meta)?
-5. É preciso banner de cookies só com localStorage de tema e Google Fonts?
+4. Texto exigido para transferência internacional (Neon, Cloudflare, Meta, Google)?
+5. Banner de cookies é exigido só com localStorage de preferência e Google Fonts?
 6. Posso reutilizar o contato para ofertas futuras? Em que condições?
-7. Texto do aviso do checkbox: o atual basta?
+7. O aviso do checkbox e o prazo de resposta de 15 dias estão adequados?

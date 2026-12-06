@@ -57,3 +57,37 @@ export const WHATSAPP_QUICK_URL = buildServiceUrl();
 export function formatBRL(value: number): string {
   return `R$ ${value.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}`;
 }
+
+export const ASSISTANT_NAME_MIN = 2;
+export const ASSISTANT_NAME_MAX = 60;
+export const ASSISTANT_BUSINESS_MAX = 80;
+
+/** Texto puro: tira caracteres de controle, junta espaços e corta no limite. */
+export function cleanAssistantText(value: string, max: number): string {
+  const plain = Array.from(value, (ch) => {
+    const code = ch.charCodeAt(0);
+    return code < 32 || code === 127 || ch === "<" || ch === ">" ? " " : ch;
+  }).join("");
+  return plain.replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+export function isValidAssistantName(value: string): boolean {
+  return cleanAssistantText(value, ASSISTANT_NAME_MAX).length >= ASSISTANT_NAME_MIN;
+}
+
+/** Link do WhatsApp do assistente. Monta tudo no navegador: nada é enviado a servidor algum. */
+export function buildAssistantUrl(input: {
+  name: string;
+  business?: string;
+  /** Trecho depois de "quero", ex.: "um cardápio digital". Vazio = outro assunto. */
+  service: string;
+}): string {
+  const name = cleanAssistantText(input.name, ASSISTANT_NAME_MAX);
+  const business = cleanAssistantText(input.business ?? "", ASSISTANT_BUSINESS_MAX);
+  const service = cleanAssistantText(input.service, 60);
+  let text: string;
+  if (!service) text = `Oi, sou ${name}. Quero conversar sobre um projeto.`;
+  else if (business) text = `Oi, sou ${name}, tenho ${business} e quero ${service}.`;
+  else text = `Oi, sou ${name} e quero ${service}.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}

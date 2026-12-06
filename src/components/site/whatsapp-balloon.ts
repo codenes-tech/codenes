@@ -43,5 +43,5 @@ export function useBalloon(enabled: boolean) {
       /* sem armazenamento: só fecha nesta visita */
     }
   };
-  return { show: enabled && ready && !closed && !formInView, close };
+  return { show: enabled && ready && !closed && !formInView, closed, close };
 }

@@ -1,12 +1,13 @@
 import { ArrowUp, Menu, MessageCircle, X } from "lucide-react";
-import { useEffect, useState, type MouseEvent } from "react";
-import { WHATSAPP_QUICK_URL, buildServiceUrl } from "@/domain/whatsapp";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { AssistantPanel } from "./assistant";
+import { setAssistantOpen, useAssistantOpen } from "./assistant-state";
+import { assistente } from "@/content/assistente";
 import { useBalloon } from "./whatsapp-balloon";
 import { hasProof } from "@/content/proof";
 import { pt } from "@/content/pt";
 import { ThemeToggle } from "./theme";
 import { useActiveSection } from "./use-active-section";
-import { WhatsappLink } from "./whatsapp-link";
 
 const NAV = [
   { id: "servicos", label: "Serviços" },
@@ -124,28 +125,40 @@ function useScrolledPast(fraction: number): boolean {
 }
 
 const BALLOON_TEXT = "Oi! Quer um site que venda? Fale comigo no WhatsApp";
-const BALLOON_URL = buildServiceUrl("um site que venda");
 
-/** Botão flutuante de WhatsApp (todas as telas), com pulso suave e balão de convite. */
+/** Botão flutuante: abre o assistente de mensagem (roteiro fixo). O balão de convite também abre. */
 export function WhatsappFloat() {
   const visible = useScrolledPast(0.6);
-  const balloon = useBalloon(visible);
-  if (!visible) return null;
+  const open = useAssistantOpen();
+  const balloon = useBalloon(visible && !open);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const close = useCallback(() => {
+    setAssistantOpen(false);
+    buttonRef.current?.focus();
+  }, []);
+  const openAssistant = () => {
+    if (!balloon.closed) balloon.close();
+    setAssistantOpen(true);
+  };
+
+  if (!visible && !open) return null;
   return (
     <div className="fixed bottom-5 right-5 z-50">
+      {open && <AssistantPanel onClose={close} />}
       {balloon.show && (
         <div
           role="group"
           aria-label="Convite para falar no WhatsApp"
           className="wa-balloon absolute bottom-1 right-[4.25rem] flex w-[min(16rem,calc(100vw-6.5rem))] items-start gap-1 rounded-2xl bg-primary py-3 pl-4 pr-1 text-sm font-semibold leading-snug text-primary-foreground shadow-xl"
         >
-          <WhatsappLink
-            href={BALLOON_URL}
-            location="balao"
+          <button
+            type="button"
+            onClick={openAssistant}
             className="min-h-11 flex-1 py-1 text-left underline-offset-2 hover:underline"
           >
             {BALLOON_TEXT}
-          </WhatsappLink>
+          </button>
           <button
             type="button"
             onClick={balloon.close}
@@ -156,14 +169,18 @@ export function WhatsappFloat() {
           </button>
         </div>
       )}
-      <WhatsappLink
-        href={BALLOON_URL}
-        location="flutuante"
-        aria-label="Falar no WhatsApp"
-        className="wa-pulse relative grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={() => (open ? close() : openAssistant())}
+        aria-label={open ? assistente.close : assistente.open}
+        aria-expanded={open}
+        aria-controls="assistente"
+        aria-haspopup="dialog"
+        className={`${open ? "" : "wa-pulse "}relative grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105`}
       >
-        <MessageCircle size={26} />
-      </WhatsappLink>
+        {open ? <X size={26} /> : <MessageCircle size={26} />}
+      </button>
     </div>
   );
 }
@@ -171,7 +188,8 @@ export function WhatsappFloat() {
 /** Seta para voltar ao topo, acima do botão do WhatsApp. */
 export function BackToTop() {
   const visible = useScrolledPast(1.2);
-  if (!visible) return null;
+  const assistantOpen = useAssistantOpen();
+  if (!visible || assistantOpen) return null;
   return (
     <button
       type="button"

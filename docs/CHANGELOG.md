@@ -6,6 +6,9 @@ Marcos do produto Codenes.
 
 ### Adicionado
 
+- Assistente de mensagem no botão do WhatsApp: roteiro fixo, sem IA e sem gravar nada. Pergunta serviço, nome e negócio (opcional) e abre o WhatsApp com a mensagem pronta. Fecha com X ou Esc.
+- Política de privacidade completa, com seção de cookies e armazenamento local (tema, balão, `sidebar_state`, Google Fonts). Campos ainda em `[PREENCHER]`, em rascunho.
+
 - Balão do WhatsApp no canto do botão flutuante, após ~6 s na página, com opção de fechar (60 dias, sem voltar). Abre o WhatsApp com mensagem pronta.
 - Card "Site para barbearia" e opção no formulário. Preço "Consulte" até o dono indicar valor.
 - Seção de serviços com 6 cards em 2 colunas (barbearia e oficina incluídas).
