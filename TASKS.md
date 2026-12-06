@@ -4,7 +4,7 @@ Responsáveis: Zeca (implementa), Tuco (valida), Pipa (design), Nico (preços), 
 
 ## Na fila
 
-- [ ] **Bloqueio para publicar (Lalo):** revisar as alegações de `docs/legal/alegacoes-publicitarias.md` (prazo de 7 dias, regra de fidelidade e cancelamento, marcas exibidas), preencher a política de privacidade e linkar a política no aceite do formulário. Responsável: Dono e Lalo. Pronto: sem itens bloqueantes na tabela. Depois disso, push em `master`.
+- [x] **Pendências do Lalo assumidas pelo dono** (`docs/legal/alegacoes-publicitarias.md`): prazo de 7 dias, regra de fidelidade e cancelamento, comissão por pedido, marcas exibidas e política de privacidade com campos em branco. O dono decidiu publicar assumindo esses pontos, em 2026-12-06. Ainda a resolver depois: preencher CNPJ/MEI, e-mail e prazos da política, e linkar a política no aceite do formulário. Responsável: Dono e Zeca.
 - [ ] **Balão e formulário:** o botão "Quero esse" ainda não preenche o serviço escolhido. Responsável: Zeca.
 
 - [ ] **Criar modelos de cardápio e catálogo** e passar as URLs para o campo `modelUrl` em `src/content/pt.ts`. Responsável: Dono (criar), Zeca (preencher). Pronto: "Ver modelo" aponta para os dois modelos. Institucional e oficina seguem sem link.

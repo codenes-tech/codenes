@@ -24,8 +24,8 @@ describe("conteúdo da landing", () => {
     );
   });
 
-  it("serviço com preço tem plano mensal; só a barbearia está sem preço", () => {
-    for (const s of pt.services.filter((x) => x.id !== "barbearia")) {
+  it("todo serviço tem preço e plano mensal", () => {
+    for (const s of pt.services) {
       expect(s.priceFrom).toBeGreaterThan(0);
       expect(s.monthly).toBeGreaterThan(0);
     }

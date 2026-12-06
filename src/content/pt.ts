@@ -123,6 +123,9 @@ export const pt: SiteContent = {
         "Personalização com sua marca",
       ],
       tier: "secondary",
+      priceFrom: 1200,
+      priceNote: "modelo pronto",
+      monthly: 59,
     },
   ],
   pricing: {
