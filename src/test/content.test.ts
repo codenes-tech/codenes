@@ -3,15 +3,19 @@ import { pt } from "@/content/pt";
 import { buildServiceUrl, formatBRL } from "@/domain/whatsapp";
 
 describe("conteúdo da landing", () => {
-  it("tem os 5 serviços finais e só um secundário (oficina)", () => {
+  it("tem os 6 serviços e dois secundários (oficina e barbearia)", () => {
     expect(pt.services.map((s) => s.id)).toEqual([
       "landing-pages",
       "sites-institucionais",
       "cardapio-digital",
       "catalogo-produtos",
       "oficina",
+      "barbearia",
     ]);
-    expect(pt.services.filter((s) => s.tier === "secondary").map((s) => s.id)).toEqual(["oficina"]);
+    expect(pt.services.filter((s) => s.tier === "secondary").map((s) => s.id)).toEqual([
+      "oficina",
+      "barbearia",
+    ]);
   });
 
   it("traz a frase de fidelidade autorizada pelo dono", () => {
@@ -20,8 +24,8 @@ describe("conteúdo da landing", () => {
     );
   });
 
-  it("todo serviço tem preço e plano mensal", () => {
-    for (const s of pt.services) {
+  it("serviço com preço tem plano mensal; só a barbearia está sem preço", () => {
+    for (const s of pt.services.filter((x) => x.id !== "barbearia")) {
       expect(s.priceFrom).toBeGreaterThan(0);
       expect(s.monthly).toBeGreaterThan(0);
     }

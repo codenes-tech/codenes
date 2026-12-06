@@ -3,6 +3,7 @@ import {
   Building2,
   Check,
   LayoutTemplate,
+  Scissors,
   ShoppingBag,
   UtensilsCrossed,
   Wrench,
@@ -18,6 +19,7 @@ const ICONS: Record<string, LucideIcon> = {
   "cardapio-digital": UtensilsCrossed,
   "catalogo-produtos": ShoppingBag,
   oficina: Wrench,
+  barbearia: Scissors,
 };
 
 function ModelLink({ s }: { s: Service }) {
@@ -34,7 +36,7 @@ function ModelLink({ s }: { s: Service }) {
   );
 }
 
-function ServiceCard({ s, index, wide }: { s: Service; index: number; wide?: boolean }) {
+function ServiceCard({ s, index, badge }: { s: Service; index: number; badge?: boolean }) {
   const Icon = ICONS[s.id] ?? LayoutTemplate;
   return (
     <article className="flex h-full flex-col gap-4 rounded-2xl border border-ink-foreground/15 p-6 transition hover:-translate-y-0.5 hover:shadow-xl md:p-8">
@@ -48,7 +50,7 @@ function ServiceCard({ s, index, wide }: { s: Service; index: number; wide?: boo
       </div>
       <h3 className="text-2xl font-bold">
         {s.name}
-        {wide && (
+        {badge && (
           <span className="ml-3 rounded-full bg-primary/15 px-3 py-1 align-middle text-xs font-bold text-primary">
             Modelo pronto
           </span>
@@ -84,13 +86,8 @@ export function Services() {
           O que a Codenes faz pelo seu negócio
         </h2>
         <div className="mt-12 grid items-stretch gap-6 md:grid-cols-2">
-          {main.map((s, i) => (
-            <ServiceCard key={s.id} s={s} index={i} />
-          ))}
-        </div>
-        <div className="mt-6 space-y-6">
-          {secondary.map((s, i) => (
-            <ServiceCard key={s.id} s={s} index={main.length + i} wide />
+          {[...main, ...secondary].map((s, i) => (
+            <ServiceCard key={s.id} s={s} index={i} badge={s.tier === "secondary"} />
           ))}
         </div>
         <SectionCta location="servicos" text="Quer saber qual serviço serve para você?" />

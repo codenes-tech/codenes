@@ -16,6 +16,8 @@ export interface Service {
   priceNote?: string;
   /** Plano mensal opcional (hospedagem, ajustes, suporte), em reais. */
   monthly?: number;
+  /** true quando a mensalidade faz parte do serviço (ex.: cardápio); senão é plano opcional. */
+  monthlyRequired?: boolean;
 }
 
 export interface ProofItem {
@@ -44,9 +46,9 @@ export interface SiteContent {
   steps: { title: string; text: string }[];
   services: Service[];
   pricing: { title: string; note: string; fidelity: string; monthlyText: string };
-  about: { title: string; city: string; paragraphs: string[] };
+  about: { title: string; paragraphs: string[] };
   faq: { q: string; a: string; href?: string; hrefLabel?: string }[];
   /** Modelos ou cases reais. Sem itens publicados, a seção e o link do menu somem. */
-  proof: { published: boolean; items: ProofItem[] };
+  proof: { published: boolean; title: string; menu: string; items: ProofItem[] };
   finalCta: { title: string; text: string };
 }

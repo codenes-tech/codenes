@@ -1,7 +1,9 @@
 import { ArrowUp, Menu, MessageCircle, X } from "lucide-react";
 import { useEffect, useState, type MouseEvent } from "react";
-import { WHATSAPP_QUICK_URL } from "@/domain/whatsapp";
+import { WHATSAPP_QUICK_URL, buildServiceUrl } from "@/domain/whatsapp";
+import { useBalloon } from "./whatsapp-balloon";
 import { hasProof } from "@/content/proof";
+import { pt } from "@/content/pt";
 import { ThemeToggle } from "./theme";
 import { useActiveSection } from "./use-active-section";
 import { WhatsappLink } from "./whatsapp-link";
@@ -9,7 +11,7 @@ import { WhatsappLink } from "./whatsapp-link";
 const NAV = [
   { id: "servicos", label: "Serviços" },
   { id: "como-funciona", label: "Como funciona" },
-  { id: "provas", label: "Projetos" },
+  { id: "provas", label: pt.proof.menu },
   { id: "precos", label: "Preços" },
   { id: "sobre", label: "Sobre" },
   { id: "faq", label: "FAQ" },
@@ -54,13 +56,9 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <WhatsappLink
-            href={WHATSAPP_QUICK_URL}
-            location="header"
-            className="btn-primary hidden !py-2.5 text-sm sm:inline-flex"
-          >
+          <a href="/#contato" className="btn-primary hidden !py-2.5 text-sm sm:inline-flex">
             Orçamento
-          </WhatsappLink>
+          </a>
           <button
             className="grid h-11 w-11 place-items-center lg:hidden"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -83,9 +81,9 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <WhatsappLink href={WHATSAPP_QUICK_URL} location="menu" className="btn-primary mt-2">
-            Orçamento no WhatsApp
-          </WhatsappLink>
+          <a href="/#contato" onClick={() => setOpen(false)} className="btn-primary mt-2">
+            Pedir orçamento
+          </a>
         </nav>
       )}
     </header>
@@ -105,13 +103,6 @@ export function Footer() {
           </p>
         </div>
         <div className="flex flex-col gap-2 text-sm md:items-end">
-          <WhatsappLink
-            href={WHATSAPP_QUICK_URL}
-            location="footer"
-            className="inline-flex items-center gap-2 font-semibold hover:text-primary"
-          >
-            <MessageCircle size={16} /> WhatsApp (88) 99937-5708
-          </WhatsappLink>
           <p className="text-ink-muted">
             © {new Date().getFullYear()} Codenes. Todos os direitos reservados.
           </p>
@@ -132,19 +123,48 @@ function useScrolledPast(fraction: number): boolean {
   return past;
 }
 
-/** Botão flutuante de WhatsApp (todas as telas), com pulso suave; aparece depois do hero. */
+const BALLOON_TEXT = "Oi! Quer um site que venda? Fale comigo no WhatsApp";
+const BALLOON_URL = buildServiceUrl("um site que venda");
+
+/** Botão flutuante de WhatsApp (todas as telas), com pulso suave e balão de convite. */
 export function WhatsappFloat() {
   const visible = useScrolledPast(0.6);
+  const balloon = useBalloon(visible);
   if (!visible) return null;
   return (
-    <WhatsappLink
-      href={WHATSAPP_QUICK_URL}
-      location="flutuante"
-      aria-label="Falar no WhatsApp"
-      className="wa-pulse fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
-    >
-      <MessageCircle size={26} />
-    </WhatsappLink>
+    <div className="fixed bottom-5 right-5 z-50">
+      {balloon.show && (
+        <div
+          role="group"
+          aria-label="Convite para falar no WhatsApp"
+          className="wa-balloon absolute bottom-1 right-[4.25rem] flex w-[min(16rem,calc(100vw-6.5rem))] items-start gap-1 rounded-2xl bg-primary py-3 pl-4 pr-1 text-sm font-semibold leading-snug text-primary-foreground shadow-xl"
+        >
+          <WhatsappLink
+            href={BALLOON_URL}
+            location="balao"
+            className="min-h-11 flex-1 py-1 text-left underline-offset-2 hover:underline"
+          >
+            {BALLOON_TEXT}
+          </WhatsappLink>
+          <button
+            type="button"
+            onClick={balloon.close}
+            aria-label="Fechar convite"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-black/10"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+      <WhatsappLink
+        href={BALLOON_URL}
+        location="flutuante"
+        aria-label="Falar no WhatsApp"
+        className="wa-pulse relative grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
+      >
+        <MessageCircle size={26} />
+      </WhatsappLink>
+    </div>
   );
 }
 

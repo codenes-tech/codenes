@@ -45,9 +45,9 @@ export function Proof() {
   return (
     <section id="provas" aria-labelledby="provas-title" className="scroll-mt-20 bg-secondary">
       <div className="container-site py-20">
-        <p className="eyebrow">Projetos</p>
+        <p className="eyebrow">{pt.proof.menu}</p>
         <h2 id="provas-title" className="mt-4 text-3xl font-extrabold md:text-5xl">
-          Projetos no ar
+          {pt.proof.title}
         </h2>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {pt.proof.items.map((p) => (

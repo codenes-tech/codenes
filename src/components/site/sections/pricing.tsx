@@ -1,12 +1,10 @@
 import { pt } from "@/content/pt";
-import { buildServiceUrl, formatBRL } from "@/domain/whatsapp";
-import { WhatsappLink } from "../whatsapp-link";
+import { formatBRL } from "@/domain/whatsapp";
 import { SectionCta } from "./section-cta";
 
 /** Única seção do site que mostra valores. Os números vêm de `pt.services`. */
 export function Pricing() {
   const p = pt.pricing;
-  const monthlyFrom = Math.min(...pt.services.flatMap((s) => (s.monthly ? [s.monthly] : [])));
   return (
     <section id="precos" aria-labelledby="precos-title" className="scroll-mt-20">
       <div className="container-site py-20">
@@ -33,30 +31,24 @@ export function Pricing() {
                     {s.priceNote && (
                       <span className="text-sm text-muted-foreground"> · {s.priceNote}</span>
                     )}
+                    {s.monthly && (
+                      <span className="block text-sm text-muted-foreground">
+                        + <strong className="text-foreground">{formatBRL(s.monthly)}/mês</strong>{" "}
+                        {s.monthlyRequired ? "(hospedagem e edições)" : "(plano opcional)"}
+                      </span>
+                    )}
                   </>
                 ) : (
                   <span className="font-semibold">Consulte</span>
                 )}
               </p>
-              <WhatsappLink
-                href={buildServiceUrl(s.name)}
-                location={`preco-${s.id}`}
-                className="btn-ghost !px-5 !py-2.5 text-sm"
-              >
+              <a href="#contato" className="btn-ghost !px-5 !py-2.5 text-sm">
                 Quero esse
-              </WhatsappLink>
+              </a>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-muted-foreground">
-          {p.monthlyText}
-          {Number.isFinite(monthlyFrom) && (
-            <>
-              {" "}
-              a partir de <strong className="text-primary">{formatBRL(monthlyFrom)}/mês</strong>.
-            </>
-          )}
-        </p>
+        <p className="mt-6 text-muted-foreground">{p.monthlyText}</p>
         <p className="mt-2 text-sm text-muted-foreground">{p.fidelity}</p>
         <p className="mt-2 text-sm text-muted-foreground">{p.note}</p>
         <SectionCta location="precos" text="Quer saber o valor para o seu caso?" />

@@ -12,7 +12,7 @@ export const pt: SiteContent = {
     hook: "Site bonito que não vende é só despesa.",
     value:
       "Landing pages, sites e cardápios digitais com pedido no WhatsApp. Pronto em até 7 dias.",
-    ctaPrimary: "Pedir orçamento no WhatsApp",
+    ctaPrimary: "Pedir orçamento",
     ctaSecondary: "Ver serviços",
     pain: "Seu cliente decide em segundos se confia em você. Seu site precisa ajudar, não atrapalhar.",
     trust: ["Pronto em até 7 dias", "Sem taxa por pedido", "Atendimento direto com quem faz"],
@@ -41,7 +41,6 @@ export const pt: SiteContent = {
         "SEO básico configurado",
       ],
       tier: "main",
-      modelUrl: "https://inhousebank.codenes.com.br",
       priceFrom: 1200,
       priceNote: "pagamento único",
       monthly: 59,
@@ -76,8 +75,9 @@ export const pt: SiteContent = {
       tier: "main",
       priceFrom: 300,
       priceLabel: "implantação",
-      priceNote: "mais mensalidade",
+      priceNote: "pagamento único",
       monthly: 49,
+      monthlyRequired: true,
     },
     {
       id: "catalogo-produtos",
@@ -111,16 +111,29 @@ export const pt: SiteContent = {
       priceNote: "modelo pronto",
       monthly: 59,
     },
+    {
+      id: "barbearia",
+      name: "Sites para barbearias",
+      tagline: "Modelo pronto para barbearias e salões, no ar em poucos dias.",
+      forWho: "Para barbearias e salões que querem agenda cheia.",
+      includes: [
+        "Estrutura feita para o seu segmento",
+        "Serviços, horários e localização",
+        "Pedido de horário via WhatsApp",
+        "Personalização com sua marca",
+      ],
+      tier: "secondary",
+    },
   ],
   pricing: {
     title: "Quanto custa",
     note: "Valor final depende do que o seu negócio precisa. O orçamento é grátis.",
     fidelity: "Sites sem fidelidade; contratos específicos podem ter condições próprias.",
-    monthlyText: "Plano mensal opcional (hospedagem, ajustes e suporte)",
+    monthlyText:
+      "O plano mensal é opcional e inclui hospedagem, ajustes e suporte. Sem ele, os ajustes ficam por até 7 dias após a entrega.",
   },
   about: {
     title: "Resultado antes de enfeite.",
-    city: "Limoeiro do Norte, CE",
     paragraphs: [
       "A Codenes é de Limoeiro do Norte, no Ceará, e atende clientes de todo o Brasil, 100% online. A ideia surgiu para inovar pequenos e médios negócios e ajudá-los a vender mais na internet. Muita gente fica travada no digital, sem saber por onde começar ou com medo de gastar à toa, e a ideia aqui é tirar esse peso das suas costas.",
       "Cada projeto junta tecnologia, copywriting e SEO: o visual chama atenção, o texto convence e a estrutura ajuda você a ser encontrado no Google.",
@@ -159,6 +172,8 @@ export const pt: SiteContent = {
   // a seção "Projetos" e o link do menu não aparecem.
   proof: {
     published: true,
+    title: "Soluções no ar",
+    menu: "Soluções",
     items: [
       {
         name: "In-House Bank",

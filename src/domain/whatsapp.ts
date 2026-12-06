@@ -11,6 +11,7 @@ export const SEGMENTS = [
   "Cardápio digital",
   "Catálogo de produtos",
   "Site para oficina",
+  "Site para barbearia",
   "Ainda não sei",
 ] as const;
 

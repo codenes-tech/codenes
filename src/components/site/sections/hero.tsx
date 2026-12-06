@@ -4,8 +4,6 @@ import cardapio from "@/assets/hero/hero-cardapio.jpg";
 import catalogo from "@/assets/hero/hero-catalogo.jpg";
 import oficina from "@/assets/hero/hero-oficina.jpg";
 import { pt } from "@/content/pt";
-import { WHATSAPP_QUICK_URL } from "@/domain/whatsapp";
-import { WhatsappLink } from "../whatsapp-link";
 
 const SLIDES = [
   {
@@ -96,9 +94,9 @@ export function Hero() {
           <p className="mt-5 text-lg font-semibold">{h.pain}</p>
           <p className="mt-2 text-lg text-ink-foreground/85">{h.value}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <WhatsappLink href={WHATSAPP_QUICK_URL} location="hero" className="btn-primary">
+            <a href="#contato" className="btn-primary">
               {h.ctaPrimary} <ArrowRight size={18} />
-            </WhatsappLink>
+            </a>
             <a href="#servicos" className="btn-ghost">
               {h.ctaSecondary}
             </a>

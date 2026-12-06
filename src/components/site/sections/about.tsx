@@ -23,7 +23,7 @@ export function About() {
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-8 pt-16 text-ink-foreground">
             <p className="font-display text-3xl font-extrabold">Wesley Nunes</p>
-            <p className="mt-1 text-ink-foreground/85">Fundador e desenvolvedor · {a.city}</p>
+            <p className="mt-1 text-ink-foreground/85">Fundador e desenvolvedor</p>
           </div>
         </div>
         <div className="space-y-6 text-lg text-ink-muted">

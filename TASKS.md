@@ -4,6 +4,9 @@ Responsáveis: Zeca (implementa), Tuco (valida), Pipa (design), Nico (preços), 
 
 ## Na fila
 
+- [ ] **Bloqueio para publicar (Lalo):** revisar as alegações de `docs/legal/alegacoes-publicitarias.md` (prazo de 7 dias, regra de fidelidade e cancelamento, marcas exibidas), preencher a política de privacidade e linkar a política no aceite do formulário. Responsável: Dono e Lalo. Pronto: sem itens bloqueantes na tabela. Depois disso, push em `master`.
+- [ ] **Balão e formulário:** o botão "Quero esse" ainda não preenche o serviço escolhido. Responsável: Zeca.
+
 - [ ] **Criar modelos de cardápio e catálogo** e passar as URLs para o campo `modelUrl` em `src/content/pt.ts`. Responsável: Dono (criar), Zeca (preencher). Pronto: "Ver modelo" aponta para os dois modelos. Institucional e oficina seguem sem link.
 - [ ] **Gerar 4 imagens** (landing-pages, oficina, sites-institucionais, hero/og:image). Responsável: Pipa ou Dono. Pronto: arquivos em `public/` e og:image apontando para o hero.
 - [ ] **Prints reais para provas** da seção de provas. Responsável: Dono. Pronto: itens com `published: true` em `src/content/pt.ts`.

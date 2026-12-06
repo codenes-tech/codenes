@@ -6,6 +6,23 @@ Marcos do produto Codenes.
 
 ### Adicionado
 
+- Balão do WhatsApp no canto do botão flutuante, após ~6 s na página, com opção de fechar (60 dias, sem voltar). Abre o WhatsApp com mensagem pronta.
+- Card "Site para barbearia" e opção no formulário. Preço "Consulte" até o dono indicar valor.
+- Seção de serviços com 6 cards em 2 colunas (barbearia e oficina incluídas).
+- Mensalidade junto ao preço em cada serviço (ex.: "+ R$ 59/mês"; cardápio "R$ 300 + R$ 49/mês").
+- Relatório de alegações publicitárias em `docs/legal/alegacoes-publicitarias.md` (Lalo).
+
+### Removido
+
+- Link de WhatsApp no rodapé.
+- Link "Ver modelo" dos serviços (o campo `modelUrl` continua disponível).
+
+### Alterado (rodada 221)
+
+- CTAs de orçamento levam a `#contato`; WhatsApp só no formulário e no botão flutuante.
+- Seção "Projetos no ar" renomeada para "Soluções no ar".
+- Legenda da foto do Sobre sem a cidade.
+
 - Aba "Clientes" (antes da seção Preços) com In-House Bank e InseminaAI, cada um com descrição e status.
 - Slider de tela cheia no hero com as 3 fotos (setas, bolinhas, 6 s; sem autoplay com `prefers-reduced-motion`) e "Atendemos todo o Brasil".
 - Logos de In-House Bank e InseminaAI na seção "Projetos no ar", com "Ver ao vivo" (respondem 200).

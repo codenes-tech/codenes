@@ -209,3 +209,16 @@
     }
   }
 }
+
+/* Balão do WhatsApp entra com um fade curto (só sem preferência por menos movimento). */
+@media (prefers-reduced-motion: no-preference) {
+  .wa-balloon {
+    animation: wa-balloon-in 0.4s ease-out;
+  }
+  @keyframes wa-balloon-in {
+    from {
+      opacity: 0;
+      transform: translateX(8px);
+    }
+  }
+}
