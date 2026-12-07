@@ -42,6 +42,8 @@ Marcos do produto Codenes.
 
 ### Corrigido
 
+- Ao abrir `/` o site voltava para a seção Sobre, por causa da posição de rolagem guardada na aba. Agora abrir ou recarregar sem `#` começa no topo.
+- Ícone antigo (Lovable) em cache: links de favicon com `?v=2`.
 - Botão de tema claro/escuro que não respondia, por módulo antigo no servidor de dev. Agora alterna e persiste.
 - Clique na logo, que agora rola ao topo em vez de descer.
 - Grid de Serviços em 2×2, sem buraco, com cards de mesma altura. Oficina fica em linha própria.

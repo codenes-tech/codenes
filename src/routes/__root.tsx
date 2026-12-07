@@ -13,6 +13,7 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { BackToTop, Footer, Header, WhatsappFloat } from "@/components/site/layout";
 import { THEME_SCRIPT } from "@/components/site/theme";
+import { INITIAL_SCROLL_SCRIPT } from "@/lib/initial-scroll";
 import { LINKEDIN_URL, SITE_URL } from "@/domain/brand";
 
 function NotFoundComponent() {
@@ -92,12 +93,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "icon", href: "/favicon.svg?v=2", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico?v=2", sizes: "any" },
+      { rel: "shortcut icon", href: "/favicon.ico?v=2" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
     ],
     scripts: [
       { children: THEME_SCRIPT },
+      { children: INITIAL_SCROLL_SCRIPT },
       {
         type: "application/ld+json",
         children: JSON.stringify({
