@@ -26,7 +26,7 @@ export function iniciarHome(root) {
     barba: "/home/img/c_barba.webp",
     tff: "/home/img/t_filaflow.webp",
     thv: "/home/img/t_hellovitrine.webp",
-    tpf: "/home/img/t_portfolio.webp",
+    tpf: "/home/img/t_portfolio-v2.webp",
     ff: "/home/img/filaflow.svg",
     hv: "/home/img/hellovitrine.svg",
     port: "/home/img/portfolio.svg",
