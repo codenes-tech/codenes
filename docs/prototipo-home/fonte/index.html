@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Codenes | Protótipo da nova página inicial</title>
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tone="ink">
+<a class="skip" href="#landing">Ir para o conteúdo</a>
+
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="Codenes, voltar ao início">
+    <span>Codenes<i>.</i></span>
+  </a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#landing" data-nav="ex">Exemplos</a>
+    <a href="#como" data-nav="como">Como funciona</a>
+    <a href="#projetos" data-nav="proj">Projetos</a>
+    <a class="btn sm" href="#orcamento">Orçamento</a>
+  </nav>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<nav class="rail" aria-label="Telas da página"></nav>
+
+<main>
+<section class="t hero" id="inicio" data-tone="ink" data-name="Início">
+  <div class="txt">
+    <h1>Seu negócio pronto para vender pela internet.</h1>
+    <p class="lead">Criamos lojas, catálogos, cardápios, agendas e landing pages que levam o pedido até o seu WhatsApp. Para pequenas e médias empresas de todo o Brasil.</p>
+    <div class="go"><a class="btn" href="#orcamento">Pedir orçamento</a><a class="lnk" href="#landing">Ver exemplos</a></div>
+    <div class="ctl" role="group" aria-label="Exemplos em destaque">
+      <button data-h="-1" aria-label="Exemplo anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button data-h="p" aria-label="Pausar a troca automática"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+      <button data-h="1" aria-label="Próximo exemplo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p id="hcap"></p>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true" inert></div>
+</section>
+
+<section class="t side" id="landing" data-tone="cream" data-name="Landing page" data-g="ex">
+  <div class="txt">
+    <h2>Landing page</h2>
+    <p class="lead">Uma página, um objetivo: fazer o cliente chamar você.</p>
+    <p>Para divulgar um serviço, uma promoção ou anunciar no Google e no Instagram.</p>
+    <div class="pts" role="group" aria-labelledby="pts-l"><p id="pts-l">Veja cada parte da página</p></div>
+    <a class="btn" href="#orcamento" data-pick="Landing page">Quero uma assim</a>
+    <p class="fic">Prumo Pilates é um exemplo fictício.</p>
+  </div>
+  <div class="stage bleed"><div class="br" id="m-pru"></div><div class="ph so-cel" data-p="pru"></div></div>
+</section>
+
+<section class="t stack" id="catalogo" data-tone="sand" data-name="Catálogo" data-g="ex">
+  <div class="txt">
+    <h2>Catálogo</h2>
+    <div><p class="lead">Seus produtos com foto e preço, e o pedido chega pronto no WhatsApp.</p>
+    <p class="fic">Papel de Seda é um exemplo fictício. Filtre e adicione para testar.</p></div>
+    <a class="btn" href="#orcamento" data-pick="Catálogo de produtos">Quero um assim</a>
+  </div>
+  <div class="stage"><div class="br" id="m-papel"></div></div>
+</section>
+
+<section class="t side vit" id="vitrine" data-tone="orange" data-name="Vitrine" data-g="ex">
+  <div class="txt">
+    <h2>Vitrine</h2>
+    <p class="lead">A nossa loja pronta para moda, calçados e acessórios.</p>
+    <p>Você cadastra os produtos, escolhe o visual e recebe o pedido pelo painel e pelo WhatsApp.</p>
+    <fieldset class="sw"><legend>Troque a cor da loja</legend></fieldset>
+    <a class="btn dark" href="#orcamento" data-pick="Vitrine">Quero a minha</a>
+    <p class="fic">Solária é um exemplo fictício.</p>
+  </div>
+  <div class="stage trio"><div class="ph" data-p="solEd"></div><div class="ph" data-p="sol"></div><div class="ph" data-p="solLook"></div></div>
+</section>
+
+<section class="t side ag" id="agendamento" data-tone="cream" data-name="Agendamento" data-g="ex">
+  <div class="txt">
+    <h2>Agenda online</h2>
+    <p class="lead">O cliente escolhe o serviço, o dia e a hora. Você só atende.</p>
+    <p>Para barbearias, salões, clínicas, estúdios e quem trabalha com hora marcada.</p>
+    <a class="btn" href="#orcamento" data-pick="Site com agendamento">Quero um assim</a>
+    <p class="fic">Navalha &amp; Prosa é um exemplo fictício. Marque um horário para testar.</p>
+  </div>
+  <div class="stage duo"><div class="ph" data-p="nav" id="m-nav"></div>
+    <div class="agenda"><h3>Agenda da barbearia</h3><p class="dia">Sexta, 15</p><ol id="dia" aria-live="polite"></ol></div></div>
+</section>
+
+<section class="t side card" id="cardapio" data-tone="ink" data-name="Cardápio digital" data-g="ex">
+  <div class="txt">
+    <h2>Cardápio digital</h2>
+    <p class="lead">Seu cliente escolhe, o pedido chega pronto no WhatsApp.</p>
+    <p>Para restaurantes, lanchonetes e delivery. Sem taxa por pedido.</p>
+    <a class="btn" href="#orcamento" data-pick="Cardápio digital">Quero um assim</a>
+    <p class="fic">Dona Zefa é um exemplo fictício. Monte um pedido para testar.</p>
+  </div>
+  <div class="stage duo"><div class="ph" data-p="zefa" id="m-zefa"></div>
+    <div class="msg"><h3>O que chega para o restaurante</h3><div id="msg" aria-live="polite"></div></div></div>
+</section>
+
+<section class="t como" id="como" data-tone="cream" data-name="Como funciona" data-g="como">
+  <div>
+    <h2>Da conversa ao site no ar</h2>
+    <ol class="steps">
+      <li><h3>Conversa rápida</h3><p>Você conta como o seu negócio funciona e o que quer vender.</p></li>
+      <li><h3>Criação</h3><p>Escrevemos os textos e montamos o visual do site. Pronto em até 7 dias.</p></li>
+      <li><h3>No ar</h3><p>Publicamos o site, rápido no celular e com o WhatsApp a um toque. Ajustes por 7 dias incluídos.</p></li>
+    </ol>
+  </div>
+  <div class="faq">
+    <h3>Perguntas frequentes</h3>
+    <details name="f" open><summary>Quanto custa?</summary><p>Cada projeto é diferente, então fazemos uma consulta antes. Conte o que a sua empresa precisa e receba a proposta pelo WhatsApp. É grátis e sem compromisso.</p></details>
+    <details name="f"><summary>Em quanto tempo fica pronto?</summary><p>Em até 7 dias, dependendo do projeto. Landing pages costumam ser as mais rápidas.</p></details>
+    <details name="f"><summary>O que eu preciso mandar para começar?</summary><p>O que você já tiver: logo, fotos, lista de produtos ou serviços e horário de atendimento. Os textos a gente escreve.</p></details>
+    <details name="f"><summary>Preciso entender de domínio e hospedagem?</summary><p>Não. Cuidamos do endereço do site e de manter tudo no ar. Você recebe pronto para usar.</p></details>
+    <details name="f"><summary>Dá para mudar o site depois?</summary><p>Dá. Os ajustes dos primeiros 7 dias já estão incluídos. Depois disso, o plano mensal cobre alterações e suporte.</p></details>
+    <details name="f"><summary>Vou aparecer no Google?</summary><p>O site já sai preparado para o Google encontrar. A posição depende do tempo e da concorrência, e ninguém pode garantir o primeiro lugar.</p></details>
+  </div>
+</section>
+
+<section class="t proj" id="projetos" data-tone="sand" data-name="Projetos" data-g="proj">
+  <div class="cab"><h2>Nosso trabalho</h2><p>Lojas, sistemas e sites feitos do zero, cada um com o seu visual. Clique para ver.</p></div>
+  <div class="real">
+    <div class="br" id="p-tela" aria-live="polite"><div class="url"><span></span><a target="_blank" rel="noopener">Abrir site</a></div><img alt="" width="1100" height="600"></div>
+    <ul class="pl" aria-label="Escolha um projeto"></ul>
+  </div>
+</section>
+
+<section class="t orc" id="orcamento" data-tone="ink" data-name="Orçamento" data-g="orc">
+  <div class="meio">
+    <div>
+      <h2>Vamos conversar sobre o seu projeto?</h2>
+      <p class="lead">Conte a sua ideia e receba a proposta pelo WhatsApp.</p>
+    </div>
+    <form novalidate>
+      <div class="f"><label for="n">Nome</label><input id="n" name="n" autocomplete="name" required aria-describedby="n-e"><p class="e" id="n-e" hidden>Escreva o seu nome.</p></div>
+      <div class="f"><label for="w">WhatsApp</label><input id="w" name="w" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required aria-describedby="w-e"><p class="e" id="w-e" hidden>Digite com DDD, 10 ou 11 números.</p></div>
+      <div class="f full"><p class="lb" id="s-l">O que você precisa?</p><div class="op" id="s" role="radiogroup" aria-labelledby="s-l" aria-required="true" aria-describedby="s-e"><label><input type="radio" name="s" value="vitrine"><b>Vitrine</b><span>Nossa loja pronta, com a sua marca</span></label><label><input type="radio" name="s" value="personalizado"><b>Personalizado</b><span>Um site feito para o seu negócio</span></label><label><input type="radio" name="s" value="nao-sei"><b>Ainda não sei</b><span>Ajudamos você a escolher</span></label></div><p class="e" id="s-e" hidden>Escolha uma das três opções.</p></div>
+      <div class="f full"><label for="m">Conte um pouco da sua ideia <span>(opcional)</span></label><textarea id="m" name="m" rows="2" maxlength="600" placeholder="Ex.: tenho uma clínica e quero receber agendamentos"></textarea></div>
+      <div class="f full ck"><input type="checkbox" id="c" required aria-describedby="c-e"><label for="c">Li e aceito a Política de Privacidade e autorizo o uso do meu nome e WhatsApp para responder a este orçamento.</label><p class="e" id="c-e" hidden>Marque para podermos responder você.</p></div>
+      <button class="btn full" type="submit">Pedir orçamento</button>
+      <p class="ok full" role="status"></p>
+    </form>
+  </div>
+  <footer><span>© 2027 Codenes. Limoeiro do Norte, Ceará. Atendemos todo o Brasil.</span><span>Política de Privacidade</span></footer>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FilaFlow | Protótipo da nova página inicial</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#como-funciona">Ir para o conteúdo</a>
+<div class="topo" id="inicio">
+<header class="w">
+  <a class="logo" href="#inicio"><img src="img/logo.svg" alt="">FilaFlow</a>
+  <nav id="menu" aria-label="Principal"><a href="#como-funciona">Como funciona</a><a href="#pomodoro">Pomodoro</a><a href="#solucoes">Soluções</a><a href="#reunioes">Reuniões</a><a href="#doc">Documentação</a></nav>
+  <a class="ent" href="#entrar">Entrar</a>
+  <button class="mb" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+</div>
+<main>
+<section class="hero topo" aria-labelledby="t0">
+  <h1 class="w" id="t0"><span>Uma tarefa</span> <span>de cada vez.</span></h1>
+  <div class="w ao"><p>O FilaFlow é a sua fila pessoal de tarefas. Sem colunas, sem quadro: a da frente é a próxima.</p><div><a class="bt claro" href="#acesso">Solicitar acesso</a><a class="lk" href="#como-funciona">Ver como funciona</a></div></div>
+  <div class="fila" id="fila" role="group" aria-label="Exemplo de fila: conclua a tarefa da frente"></div>
+  <p class="vh" role="status" id="aviso"></p>
+</section>
+
+<section class="como" id="como-funciona" aria-labelledby="t1">
+  <div class="w">
+    <h2 id="t1">Você anota. A fila decide.</h2>
+    <ol>
+      <li><div class="cena c1" aria-hidden="true"><p class="dig">Ligar para o contador<i></i></p><p class="et"><span style="--q:#10B981">Trabalho</span><span style="--q:#F97316">Casa</span><span style="--q:#0EA5E9">Estudo</span></p></div>
+        <h3>Coloque na fila</h3><p>Anote a tarefa, escolha a fila e a prioridade. Se precisar, detalhe com listas, links e código.</p></li>
+      <li><div class="cena c2" aria-hidden="true"><p class="a">Agora<b>Ligar para o contador</b></p><p>2º</p><p>3º</p></div>
+        <h3>Foque na da frente</h3><p>A primeira tarefa é a próxima. Comece e conclua sem decidir de novo o que fazer.</p></li>
+      <li><div class="cena c3" aria-hidden="true"><p><s>Ligar para o contador</s><span>10:42</span></p><p><s>Enviar orçamento</s><span>09:15</span></p><p><s>Separar documentos</s><span>08:30</span></p></div>
+        <h3>Veja o que andou</h3><p>Tudo o que você conclui vai para o histórico, organizado por dia.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pomo" id="pomodoro" aria-labelledby="t2">
+  <div class="w">
+    <div class="tx">
+      <h2 id="t2">Foque, e a planta cresce.</h2>
+      <p class="l">No modo Pomodoro, cada bloco de foco faz uma planta crescer. Se você parar antes do fim, ela murcha.</p>
+      <div class="ctl">
+        <label for="min">Minutos de foco</label><output id="rel" for="min">15:00</output>
+        <input id="min" type="range" min="0" max="25" value="15">
+      </div>
+      <div class="ac"><button class="bt" id="parar">Parar agora</button><p id="st" role="status"></p></div>
+    </div>
+    <div class="pl" id="planta"></div>
+    <div class="esc" role="group" aria-label="Escolha a planta"><button data-k="planta" aria-pressed="true">Pingo</button><button data-k="arvore" aria-pressed="false">Ramo</button><button data-k="flor" aria-pressed="false">Solzinho</button></div>
+  </div>
+</section>
+
+<section class="sol" id="solucoes" aria-labelledby="t3">
+  <div class="w">
+    <h2 id="t3">Pouca coisa, bem feita.</h2>
+    <dl>
+      <div><dt>Uma fila para cada assunto</dt><dd>Trabalho, estudo e vida pessoal, cada uma com a sua cor. A tarefa da frente é a próxima.</dd></div>
+      <div><dt>Detalhes dentro da tarefa</dt><dd>Descreva com listas, links e código em Markdown, do jeito que você já escreve.</dd></div>
+      <div><dt>Encontre com Ctrl+K</dt><dd>Reveja o que você concluiu, por dia, e ache qualquer tarefa pela busca.</dd></div>
+      <div><dt>Seus dados com você</dt><dd>As tarefas ficam salvas na sua conta. Importe e exporte quando quiser.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="reu" id="reunioes" aria-labelledby="t4">
+  <div class="w">
+    <div class="tx"><h2 id="t4">Do Meet para a fila</h2><p class="bre">Em breve</p>
+      <p class="l">Uma extensão para o Chrome transcreve a reunião, e o assistente sugere tarefas. Só entram na fila as que você aprovar.</p>
+      <p class="ob">Quem está na reunião é avisado de que ela está sendo transcrita. A transcrição pode ter erros: confira antes de aprovar.</p></div>
+    <div class="fala"><p><b>Lívia</b>O cliente gostou da segunda opção.</p><p><b>Davi</b>Ótimo. <mark>Mando o contrato até quinta.</mark></p>
+      <div class="sug" id="sug"></div></div>
+  </div>
+</section>
+
+<section class="ace" id="acesso" aria-labelledby="t5">
+  <div class="w">
+    <h2 id="t5">Entre na fila.</h2>
+    <div><p class="l">O acesso é por convite. Deixe o seu e-mail e, quando houver vaga, você pode receber o link para criar a conta.</p>
+    <form novalidate><label for="em">Seu e-mail</label><div><input id="em" type="email" autocomplete="email" placeholder="voce@exemplo.com" maxlength="254" aria-describedby="er" required><button class="bt claro">Solicitar acesso</button></div><p class="er" id="er" role="alert"></p></form>
+    <p class="ob" id="nota">Usamos o e-mail só para avaliar o pedido e enviar o convite. Pedir acesso não cria conta e não garante convite nem data.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="w"><p>© 2027 FilaFlow. Feito por Codenes.</p><p><a href="#priv">Privacidade</a><a href="#doc">Documentação</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
