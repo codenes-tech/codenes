@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -141,6 +142,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // A página inicial traz o próprio topo e o próprio rodapé (tela de orçamento).
+  const naHome = useRouterState({ select: (s) => s.location.pathname === "/" });
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -151,11 +154,11 @@ function RootComponent() {
         >
           Ir para o conteúdo
         </a>
-        <Header />
+        {!naHome && <Header />}
         <main id="conteudo" tabIndex={-1} className="flex-1 outline-none">
           <Outlet />
         </main>
-        <Footer />
+        {!naHome && <Footer />}
         <WhatsappFloat />
         <BackToTop />
       </div>

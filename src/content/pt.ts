@@ -175,8 +175,8 @@ export const pt: SiteContent = {
   // a seção "Projetos" e o link do menu não aparecem.
   proof: {
     published: true,
-    title: "Soluções no ar",
-    menu: "Soluções",
+    title: "Nosso trabalho",
+    menu: "Projetos",
     items: [
       {
         name: "In-House Bank",

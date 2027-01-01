@@ -4,18 +4,13 @@ import { AssistantPanel } from "./assistant";
 import { setAssistantOpen, useAssistantOpen } from "./assistant-state";
 import { assistente } from "@/content/assistente";
 import { useBalloon } from "./whatsapp-balloon";
-import { hasProof } from "@/content/proof";
-import { pt } from "@/content/pt";
 import { ThemeToggle } from "./theme";
 import { useActiveSection } from "./use-active-section";
 
 const NAV = [
-  { id: "servicos", label: "Serviços" },
-  { id: "como-funciona", label: "Como funciona" },
-  { id: "provas", label: pt.proof.menu },
-  { id: "precos", label: "Preços" },
-  { id: "sobre", label: "Sobre" },
-  { id: "faq", label: "FAQ" },
+  { id: "landing", label: "Exemplos" },
+  { id: "como", label: "Como funciona" },
+  { id: "projetos", label: "Projetos" },
 ];
 
 /** Na home, rola suave ao topo em vez de navegar; fora dela o href leva a /#inicio. */
@@ -28,7 +23,7 @@ function goTop(e: MouseEvent<HTMLAnchorElement>) {
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const items = NAV.filter((n) => n.id !== "provas" || hasProof());
+  const items = NAV;
   const active = useActiveSection(items.map((n) => n.id));
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
@@ -57,7 +52,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <a href="/#contato" className="btn-primary hidden !py-2.5 text-sm sm:inline-flex">
+          <a href="/#orcamento" className="btn-primary hidden !py-2.5 text-sm sm:inline-flex">
             Orçamento
           </a>
           <button
@@ -82,7 +77,7 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <a href="/#contato" onClick={() => setOpen(false)} className="btn-primary mt-2">
+          <a href="/#orcamento" onClick={() => setOpen(false)} className="btn-primary mt-2">
             Pedir orçamento
           </a>
         </nav>

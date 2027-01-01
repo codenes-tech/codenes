@@ -1,13 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { About } from "@/components/site/sections/about";
-import { Contact } from "@/components/site/sections/contact";
-import { Faq } from "@/components/site/sections/faq";
-import { Hero } from "@/components/site/sections/hero";
-import { Pricing } from "@/components/site/sections/pricing";
-import { Proof } from "@/components/site/sections/proof";
-import { Services } from "@/components/site/sections/services";
-import { Steps } from "@/components/site/sections/steps";
-import { pt } from "@/content/pt";
+import { Home } from "@/components/home/home";
+import { HOME_FAQ } from "@/components/home/faq-data";
 import { BRAND, SITE_URL, WHATSAPP_NUMBER } from "@/domain/brand";
 import { pageMeta } from "@/lib/seo";
 
@@ -43,7 +36,7 @@ export const Route = createFileRoute("/")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: pt.faq.map((f) => ({
+            mainEntity: HOME_FAQ.map((f) => ({
               "@type": "Question",
               name: f.q,
               acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -55,18 +48,3 @@ export const Route = createFileRoute("/")({
   },
   component: Home,
 });
-
-function Home() {
-  return (
-    <>
-      <Hero />
-      <Services />
-      <Steps />
-      <Proof />
-      <Pricing />
-      <About />
-      <Faq />
-      <Contact />
-    </>
-  );
-}
